@@ -35,6 +35,7 @@ theme:
 nav:
   - Главная: index.md
   - ЛР1. Сокеты: lr1/report.md
+  - ЛР2. Django: lr2/report.md
   - Источники: references.md
 
 markdown_extensions:
