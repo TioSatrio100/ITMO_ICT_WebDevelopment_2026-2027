@@ -13,7 +13,7 @@
 курса публикуются здесь, на GitHub Pages.
 
 Все лабораторные работы сдаются через pull request в репозиторий курса.
-Исходный код каждой работы лежит в папке `students/K3340/laboratory_works/Субагио_Сатрио/`.
+Исходный код каждой работы лежит в папке `students/K3340/laboratory_works/Subagio_Satrio/`.
 
 ---
 
@@ -44,7 +44,7 @@ ITMO_ICT_WebDevelopment_2026-2027/
 └── students/
     └── K3340/
         └── laboratory_works/
-            └── Субагио_Сатрио/
+            └── Subagio_Satrio/
                 └── laboratory_work_1/   ← исходный код ЛР1
 ```
 

@@ -1011,10 +1011,10 @@ Added grade: Physics -> 3
 
 ```powershell
 # Терминал 1
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task1_udp\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task1_udp\server.py
 
 # Терминал 2
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task1_udp\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task1_udp\client.py
 ```
 
 Ожидаемый результат: сервер печатает `Received from client: Hello, server`,
@@ -1024,10 +1024,10 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 
 ```powershell
 # Терминал 1
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task2_tcp_calc\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task2_tcp_calc\server.py
 
 # Терминал 2
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task2_tcp_calc\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task2_tcp_calc\client.py
 ```
 
 Ввести `base` и `height` (например `5` и `3`) → `Parallelogram area: 15.0`.
@@ -1035,7 +1035,7 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 ### Задание 3 — HTTP-сервер
 
 ```powershell
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task3_http_page\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task3_http_page\server.py
 ```
 
 Открыть в браузере <http://localhost:8080>. Команда работает из любого каталога,
@@ -1045,10 +1045,10 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 
 ```powershell
 # Терминал 1 — сервер
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task4_chat\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task4_chat\server.py
 
 # Терминалы 2, 3, ... — клиенты (каждый в своём терминале)
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task4_chat\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task4_chat\client.py
 ```
 
 Каждый клиент вводит имя. Сообщения видны всем, кроме отправителя.
@@ -1057,7 +1057,7 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 ### Задание 5 — Веб-сервер журнала оценок
 
 ```powershell
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task5_web_server\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task5_web_server\server.py
 ```
 
 Открыть в браузере <http://localhost:8080>:

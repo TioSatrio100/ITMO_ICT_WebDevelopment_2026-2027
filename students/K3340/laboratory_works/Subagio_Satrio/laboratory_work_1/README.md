@@ -37,22 +37,22 @@
 
 ```powershell
 # Задание 1 — UDP
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task1_udp\server.py
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task1_udp\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task1_udp\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task1_udp\client.py
 
 # Задание 2 — TCP калькулятор
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task2_tcp_calc\server.py
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task2_tcp_calc\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task2_tcp_calc\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task2_tcp_calc\client.py
 
 # Задание 3 — HTTP страница (открыть http://localhost:8080)
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task3_http_page\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task3_http_page\server.py
 
 # Задание 4 — чат (сервер + 2..N клиентов в отдельных терминалах)
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task4_chat\server.py
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task4_chat\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task4_chat\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task4_chat\client.py
 
 # Задание 5 — журнал оценок (открыть http://localhost:8080)
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task5_web_server\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task5_web_server\server.py
 ```
 
 !!! warning "Порт 8080"
