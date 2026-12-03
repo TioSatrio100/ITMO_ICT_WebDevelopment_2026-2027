@@ -1083,9 +1083,9 @@ ALTER ROLE lab2_user SET client_encoding TO 'utf8';
 ```powershell
 # из корня репозитория
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_2\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_2\requirements.txt
 
-cd students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_2
+cd students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_2
 
 # скопировать шаблон и заполнить пароль
 copy .env.example .env
@@ -1132,7 +1132,7 @@ DB_PORT=5432
 ### 14.6 Запуск практической части
 
 ```powershell
-cd students\K3340\laboratory_works\Субагио_Сатрио\practical_works\simple_django_web_project
+cd students\K3340\laboratory_works\Subagio_Satrio\practical_works\simple_django_web_project
 ..\..\..\..\..\.venv\Scripts\python.exe manage.py migrate
 ..\..\..\..\..\.venv\Scripts\python.exe manage.py runserver 8001
 ```

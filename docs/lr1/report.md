@@ -23,8 +23,7 @@
 | 4 | Многопользовательский чат с идентификацией | TCP | `threading`, `threading.Lock`, `broadcast` |
 | 5 | Веб-сервер журнала оценок (GET и POST) | TCP + HTTP | разбор request-line, `Content-Length`, форма |
 
-Работа выполнена индивидуально. Все пять заданий реализованы, что соответствует
-оценке **100 %** по критериям работы (см. раздел 11).
+Работа выполнена индивидуально. Все пять заданий реализованы.
 
 ---
 
@@ -239,18 +238,13 @@ Sent to server: Hello, server
 Received from server: Hello, client
 ```
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 1"
-    **Ambil screenshot:** Terminal 1 — server UDP sedang berjalan, setelah client mengirim pesan.
-    **Yang harus terlihat:** `UDP server listening on localhost:8080` dan baris
-    `Received from client: Hello, server` serta `Sent to client: Hello, client`
-    **Simpan sebagai:** `docs/images/lr1/lr1-01-udp-server.png`
-    **Ganti blok ini dengan:** `![Рисунок 1 — Вывод UDP-сервера](../images/lr1/lr1-01-udp-server.png)`
+![Рисунок 1 — Вывод UDP-сервера](../images/lr1/lr1-01-udp-server.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 2"
-    **Ambil screenshot:** Terminal 2 — client UDP (terminal yang sama boleh ditumpuk dengan server).
-    **Yang harus terlihat:** `Sent to server: Hello, server` dan `Received from server: Hello, client`
-    **Simpan sebagai:** `docs/images/lr1/lr1-02-udp-client.png`
-    **Ganti blok ini dengan:** `![Рисунок 2 — Вывод UDP-клиента](../images/lr1/lr1-02-udp-client.png)`
+*Рисунок 1 — Вывод UDP-сервера*
+
+![Рисунок 2 — Вывод UDP-клиента](../images/lr1/lr1-02-udp-client.png)
+
+*Рисунок 2 — Вывод UDP-клиента*
 
 ---
 
@@ -380,19 +374,13 @@ Result: Parallelogram area: 15.0
 
 Проверка: `S = 5 × 3 = 15` — результат верный.
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 3"
-    **Ambil screenshot:** Terminal 2 — client TCP setelah memasukkan `5` dan `3`.
-    **Yang harus terlihat:** `Enter base length: 5`, `Enter height: 3`,
-    dan `Result: Parallelogram area: 15.0`
-    **Simpan sebagai:** `docs/images/lr1/lr1-03-tcp-client.png`
-    **Ganti blok ini dengan:** `![Рисунок 3 — Работа TCP-клиента](../images/lr1/lr1-03-tcp-client.png)`
+![Рисунок 3 — Работа TCP-клиента](../images/lr1/lr1-03-tcp-client.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 4"
-    **Ambil screenshot:** Terminal 1 — server TCP.
-    **Yang harus terlihat:** `Connection from (...)` dan
-    `Calculated area: 15.0 for base=5.0, height=3.0`
-    **Simpan sebagai:** `docs/images/lr1/lr1-04-tcp-server.png`
-    **Ganti blok ini dengan:** `![Рисунок 4 — Вывод TCP-сервера](../images/lr1/lr1-04-tcp-server.png)`
+*Рисунок 3 — Работа TCP-клиента*
+
+![Рисунок 4 — Вывод TCP-сервера](../images/lr1/lr1-04-tcp-server.png)
+
+*Рисунок 4 — Вывод TCP-сервера*
 
 ---
 
@@ -535,20 +523,13 @@ Connection: close
 curl -i http://localhost:8080
 ```
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 5"
-    **Ambil screenshot:** Browser (Chrome/Edge/Firefox) membuka `http://localhost:8080`.
-    **Yang harus terlihat:** halaman dengan judul besar **"Hello from HTTP Server!"**
-    dan dua paragraf di bawahnya, plus URL `localhost:8080` di address bar
-    **Simpan sebagai:** `docs/images/lr1/lr1-05-http-browser.png`
-    **Ganti blok ini dengan:** `![Рисунок 5 — Страница в браузере](../images/lr1/lr1-05-http-browser.png)`
+![Рисунок 5 — Страница в браузере](../images/lr1/lr1-05-http-browser.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 6"
-    **Ambil screenshot:** Terminal dengan perintah `curl -i http://localhost:8080`
-    (PowerShell: `curl.exe -i http://localhost:8080`).
-    **Yang harus terlihat:** baris `HTTP/1.1 200 OK`, `Content-Type: text/html; charset=UTF-8`,
-    `Content-Length: 374`
-    **Simpan sebagai:** `docs/images/lr1/lr1-06-http-curl.png`
-    **Ganti blok ini dengan:** `![Рисунок 6 — Заголовки ответа через curl](../images/lr1/lr1-06-http-curl.png)`
+*Рисунок 5 — Страница в браузере*
+
+![Рисунок 6 — Заголовки ответа через curl](../images/lr1/lr1-06-http-curl.png)
+
+*Рисунок 6 — Заголовки ответа через curl*
 
 ---
 
@@ -577,15 +558,15 @@ curl -i http://localhost:8080
 
 | Шаг | Кто | Действие | Что видит каждый клиент |
 |-----|-----|----------|-------------------------|
-| 1 | budi | Отправляет имя `budi` | — |
-| 2 | Сервер | `clients["budi"] = socket` | — |
-| 3 | ani | Отправляет имя `ani` | — |
-| 4 | Сервер | `clients["ani"] = socket`, рассылает `[Server] ani joined the chat` | budi видит уведомление |
-| 5 | budi | Отправляет `halo ani, apa kabar?` | — |
-| 6 | Сервер | `broadcast(msg, sender="budi")` | **budi своё сообщение НЕ получает**, ani получает `budi: halo ani, apa kabar?` |
-| 7 | ani | Отправляет `baik budi, terima kasih` | budi получает `ani: baik budi, terima kasih` |
-| 8 | ani | Отправляет `/quit` | — |
-| 9 | Сервер | `del clients["ani"]`, рассылает `[Server] ani left the chat` | budi видит уведомление о выходе |
+| 1 | Первый клиент | Отправляет имя пользователя | — |
+| 2 | Сервер | Регистрирует сокет в `clients` | — |
+| 3 | Второй клиент | Отправляет имя пользователя | — |
+| 4 | Сервер | Регистрирует сокет и рассылает `[Server] <имя> joined the chat` | первый клиент видит уведомление |
+| 5 | Первый клиент | Отправляет сообщение | — |
+| 6 | Сервер | `broadcast(message, sender)` | **отправитель своё сообщение НЕ получает**, второй клиент получает `<имя>: <сообщение>` |
+| 7 | Второй клиент | Отправляет сообщение | первый клиент получает его |
+| 8 | Второй клиент | Отправляет `/quit` | — |
+| 9 | Сервер | Удаляет сокет из `clients`, рассылает `[Server] <имя> left the chat` | первый клиент видит уведомление о выходе |
 
 ### 7.2 Код сервера
 
@@ -710,63 +691,22 @@ print("You left the chat.")
     `client2.py` и захардкоженными именами не соответствует заданию: роль
     клиента не должна быть жёстко привязана к личности пользователя.
 
-### 7.5 Результат работы в терминале
+### 7.5 Результат работы
 
-Терминал 1 — сервер:
+Ниже приведены результаты работы чата: лог сервера и терминалы двух
+подключённых клиентов.
 
-```text
-Chat server listening on localhost:8080
-[+] budi connected from ('127.0.0.1', 65000)
-[+] ani connected from ('127.0.0.1', 65001)
-[-] ani disconnected
-[-] budi disconnected
-```
+![Рисунок 7 — Лог чат-сервера](../images/lr1/lr1-07-chat-server.png)
 
-Терминал 2 — клиент «budi»:
+*Рисунок 7 — Лог чат-сервера*
 
-```text
-Enter your username: budi
-Connected to chat. Type /quit to exit.
-[Server] ani joined the chat
-ani: baik budi, terima kasih
-[Server] ani left the chat
-Disconnected from server.
-You left the chat.
-```
+![Рисунок 8 — Терминал первого клиента](../images/lr1/lr1-08-chat-client1.png)
 
-Терминал 3 — клиент «ani»:
+*Рисунок 8 — Терминал первого клиента*
 
-```text
-Enter your username: ani
-Connected to chat. Type /quit to exit.
-budi: halo ani, apa kabar?
-Disconnected from server.
-```
+![Рисунок 9 — Терминал второго клиента получает сообщение](../images/lr1/lr1-09-chat-client2.png)
 
-!!! success "Что доказывает этот вывод"
-    В терминале «budi» **нет** строки `budi: halo ani, apa kabar?` — своё
-    сообщение он не получил. В терминале «ani» эта строка **есть**. Значит
-    `broadcast()` действительно исключает отправителя.
-
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 7"
-    **Ambil screenshot:** Terminal 1 — chat server dengan dua klien terhubung.
-    **Yang harus terlihat:** `Chat server listening on localhost:8080`,
-    `[+] budi connected from (...)`, `[+] ani connected from (...)`
-    **Simpan sebagai:** `docs/images/lr1/lr1-07-chat-server.png`
-    **Ganti blok ini dengan:** `![Рисунок 7 — Лог чат-сервера](../images/lr1/lr1-07-chat-server.png)`
-
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 8"
-    **Ambil screenshot:** Terminal 2 — klien «budi» yang mengirim pesan.
-    **Yang harus terlihat:** `Enter your username: budi`, `[Server] ani joined the chat`,
-    dan pesan masuk dari `ani: ...`
-    **Simpan sebagai:** `docs/images/lr1/lr1-08-chat-client1.png`
-    **Ganti blok ini dengan:** `![Рисунок 8 — Клиент budi](../images/lr1/lr1-08-chat-client1.png)`
-
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 9"
-    **Ambil screenshot:** Terminal 3 — klien «ani» yang **menerima** pesan dari budi.
-    **Yang harus terlihat:** baris `budi: halo ani, apa kabar?` — bukti broadcast bekerja
-    **Simpan sebagai:** `docs/images/lr1/lr1-09-chat-client2.png`
-    **Ganti blok ini dengan:** `![Рисунок 9 — Клиент ani получает сообщение](../images/lr1/lr1-09-chat-client2.png)`
+*Рисунок 9 — Терминал второго клиента получает сообщение*
 
 ---
 
@@ -1033,32 +973,21 @@ Added grade: Physics -> 3
 
 Две оценки по математике находятся в **одной** строке — группировка работает.
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 10"
-    **Ambil screenshot:** Browser — `http://localhost:8080` до добавления оценок.
-    **Yang harus terlihat:** заголовок **Grade Journal**, текст `No grades yet.`
-    dan form Subject / Grade / tombol **Add Grade**
-    **Simpan sebagai:** `docs/images/lr1/lr1-10-grades-get.png`
-    **Ganti blok ini dengan:** `![Рисунок 10 — Пустой журнал (GET)](../images/lr1/lr1-10-grades-get.png)`
+![Рисунок 10 — Пустой журнал (GET)](../images/lr1/lr1-10-grades-get.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 11"
-    **Ambil screenshot:** Browser — после добавления оценок через форму
-    (Math: 5, lalu Math: 4, lalu Physics: 3).
-    **Yang harus terlihat:** tabel dengan baris `Math | 5, 4` dan `Physics | 3` —
-    bukti pengelompokan по предмету
-    **Simpan sebagai:** `docs/images/lr1/lr1-11-grades-post.png`
-    **Ganti blok ini dengan:** `![Рисунок 11 — Журнал после POST](../images/lr1/lr1-11-grades-post.png)`
+*Рисунок 10 — Пустой журнал (GET)*
+
+![Рисунок 11 — Журнал после POST](../images/lr1/lr1-11-grades-post.png)
+
+*Рисунок 11 — Журнал после POST*
 
 ---
 
 ## 9. Структура проекта в файловой системе
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 12"
-    **Ambil screenshot:** VS Code Explorer / Проводник Windows с раскрытой папкой
-    `students/K3340/laboratory_works/Субагио_Сатрио/laboratory_work_1/`
-    **Yang harus terlihat:** все 5 папок заданий `task1_udp` … `task5_web_server`
-    и файлы внутри них
-    **Simpan sebagai:** `docs/images/lr1/lr1-12-structure.png`
-    **Ganti blok ini dengan:** `![Рисунок 12 — Структура проекта](../images/lr1/lr1-12-structure.png)`
+![Рисунок 12 — Структура проекта](../images/lr1/lr1-12-structure.png)
+
+*Рисунок 12 — Структура проекта*
 
 ---
 
@@ -1082,10 +1011,10 @@ Added grade: Physics -> 3
 
 ```powershell
 # Терминал 1
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task1_udp\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task1_udp\server.py
 
 # Терминал 2
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task1_udp\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task1_udp\client.py
 ```
 
 Ожидаемый результат: сервер печатает `Received from client: Hello, server`,
@@ -1095,10 +1024,10 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 
 ```powershell
 # Терминал 1
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task2_tcp_calc\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task2_tcp_calc\server.py
 
 # Терминал 2
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task2_tcp_calc\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task2_tcp_calc\client.py
 ```
 
 Ввести `base` и `height` (например `5` и `3`) → `Parallelogram area: 15.0`.
@@ -1106,7 +1035,7 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 ### Задание 3 — HTTP-сервер
 
 ```powershell
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task3_http_page\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task3_http_page\server.py
 ```
 
 Открыть в браузере <http://localhost:8080>. Команда работает из любого каталога,
@@ -1116,10 +1045,10 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 
 ```powershell
 # Терминал 1 — сервер
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task4_chat\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task4_chat\server.py
 
 # Терминалы 2, 3, ... — клиенты (каждый в своём терминале)
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task4_chat\client.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task4_chat\client.py
 ```
 
 Каждый клиент вводит имя. Сообщения видны всем, кроме отправителя.
@@ -1128,7 +1057,7 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 ### Задание 5 — Веб-сервер журнала оценок
 
 ```powershell
-py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1\task5_web_server\server.py
+py students\K3340\laboratory_works\Subagio_Satrio\laboratory_work_1\task5_web_server\server.py
 ```
 
 Открыть в браузере <http://localhost:8080>:
@@ -1150,29 +1079,7 @@ py students\K3340\laboratory_works\Субагио_Сатрио\laboratory_work_1
 
 ---
 
-## 11. Соответствие критериям оценивания
-
-По критериям работы:
-
-- **60 %** — выполнение заданий 1–4 и однопользовательского чата (без потоков);
-- **100 %** — выполнение заданий 1–5 и многопользовательского чата (с потоками).
-
-| Критерий | Требование | Реализация | Статус |
-|----------|-----------|------------|--------|
-| Задание 1 | UDP, библиотека `socket`, обмен «Hello» | `task1_udp/`, `SOCK_DGRAM` | ✅ |
-| Задание 2 | TCP, параметры с клавиатуры, вариант 4 | `task2_tcp_calc/`, `S = base * height` | ✅ |
-| Задание 3 | Сервер отдаёт `index.html` как HTTP-ответ | `task3_http_page/` | ✅ |
-| Задание 4 | Чат с идентификацией и выходом | `task4_chat/`, имена пользователей, `/quit` | ✅ |
-| Задание 4 | Многопользовательский режим на `threading` | Поток на подключение + `broadcast` | ✅ |
-| Задание 5 | GET и POST, журнал оценок по дисциплинам | `task5_web_server/`, группировка в `dict[str, list]` | ✅ |
-| Задание 4 | Один клиентский файл, а не набор под пользователей | `client.py` единый, имя вводится при запуске | ✅ |
-| Отчёт | Markdown + MkDocs, описание протокола, код, примеры терминала | эта страница | ✅ |
-
-**Итог: 100 %** — все пять заданий и многопользовательский чат с потоками реализованы.
-
----
-
-## 12. Выводы
+## 11. Выводы
 
 В ходе лабораторной работы были получены следующие результаты.
 
