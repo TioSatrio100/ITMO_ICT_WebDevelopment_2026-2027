@@ -239,18 +239,13 @@ Sent to server: Hello, server
 Received from server: Hello, client
 ```
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 1"
-    **Ambil screenshot:** Terminal 1 — server UDP sedang berjalan, setelah client mengirim pesan.
-    **Yang harus terlihat:** `UDP server listening on localhost:8080` dan baris
-    `Received from client: Hello, server` serta `Sent to client: Hello, client`
-    **Simpan sebagai:** `docs/images/lr1/lr1-01-udp-server.png`
-    **Ganti blok ini dengan:** `![Рисунок 1 — Вывод UDP-сервера](../images/lr1/lr1-01-udp-server.png)`
+![Рисунок 1 — Вывод UDP-сервера](../images/lr1/lr1-01-udp-server.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 2"
-    **Ambil screenshot:** Terminal 2 — client UDP (terminal yang sama boleh ditumpuk dengan server).
-    **Yang harus terlihat:** `Sent to server: Hello, server` dan `Received from server: Hello, client`
-    **Simpan sebagai:** `docs/images/lr1/lr1-02-udp-client.png`
-    **Ganti blok ini dengan:** `![Рисунок 2 — Вывод UDP-клиента](../images/lr1/lr1-02-udp-client.png)`
+*Рисунок 1 — Вывод UDP-сервера*
+
+![Рисунок 2 — Вывод UDP-клиента](../images/lr1/lr1-02-udp-client.png)
+
+*Рисунок 2 — Вывод UDP-клиента*
 
 ---
 
@@ -380,19 +375,13 @@ Result: Parallelogram area: 15.0
 
 Проверка: `S = 5 × 3 = 15` — результат верный.
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 3"
-    **Ambil screenshot:** Terminal 2 — client TCP setelah memasukkan `5` dan `3`.
-    **Yang harus terlihat:** `Enter base length: 5`, `Enter height: 3`,
-    dan `Result: Parallelogram area: 15.0`
-    **Simpan sebagai:** `docs/images/lr1/lr1-03-tcp-client.png`
-    **Ganti blok ini dengan:** `![Рисунок 3 — Работа TCP-клиента](../images/lr1/lr1-03-tcp-client.png)`
+![Рисунок 3 — Работа TCP-клиента](../images/lr1/lr1-03-tcp-client.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 4"
-    **Ambil screenshot:** Terminal 1 — server TCP.
-    **Yang harus terlihat:** `Connection from (...)` dan
-    `Calculated area: 15.0 for base=5.0, height=3.0`
-    **Simpan sebagai:** `docs/images/lr1/lr1-04-tcp-server.png`
-    **Ganti blok ini dengan:** `![Рисунок 4 — Вывод TCP-сервера](../images/lr1/lr1-04-tcp-server.png)`
+*Рисунок 3 — Работа TCP-клиента*
+
+![Рисунок 4 — Вывод TCP-сервера](../images/lr1/lr1-04-tcp-server.png)
+
+*Рисунок 4 — Вывод TCP-сервера*
 
 ---
 
@@ -535,20 +524,13 @@ Connection: close
 curl -i http://localhost:8080
 ```
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 5"
-    **Ambil screenshot:** Browser (Chrome/Edge/Firefox) membuka `http://localhost:8080`.
-    **Yang harus terlihat:** halaman dengan judul besar **"Hello from HTTP Server!"**
-    dan dua paragraf di bawahnya, plus URL `localhost:8080` di address bar
-    **Simpan sebagai:** `docs/images/lr1/lr1-05-http-browser.png`
-    **Ganti blok ini dengan:** `![Рисунок 5 — Страница в браузере](../images/lr1/lr1-05-http-browser.png)`
+![Рисунок 5 — Страница в браузере](../images/lr1/lr1-05-http-browser.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 6"
-    **Ambil screenshot:** Terminal dengan perintah `curl -i http://localhost:8080`
-    (PowerShell: `curl.exe -i http://localhost:8080`).
-    **Yang harus terlihat:** baris `HTTP/1.1 200 OK`, `Content-Type: text/html; charset=UTF-8`,
-    `Content-Length: 374`
-    **Simpan sebagai:** `docs/images/lr1/lr1-06-http-curl.png`
-    **Ganti blok ini dengan:** `![Рисунок 6 — Заголовки ответа через curl](../images/lr1/lr1-06-http-curl.png)`
+*Рисунок 5 — Страница в браузере*
+
+![Рисунок 6 — Заголовки ответа через curl](../images/lr1/lr1-06-http-curl.png)
+
+*Рисунок 6 — Заголовки ответа через curl*
 
 ---
 
@@ -748,25 +730,17 @@ Disconnected from server.
     сообщение он не получил. В терминале «ani» эта строка **есть**. Значит
     `broadcast()` действительно исключает отправителя.
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 7"
-    **Ambil screenshot:** Terminal 1 — chat server dengan dua klien terhubung.
-    **Yang harus terlihat:** `Chat server listening on localhost:8080`,
-    `[+] budi connected from (...)`, `[+] ani connected from (...)`
-    **Simpan sebagai:** `docs/images/lr1/lr1-07-chat-server.png`
-    **Ganti blok ini dengan:** `![Рисунок 7 — Лог чат-сервера](../images/lr1/lr1-07-chat-server.png)`
+![Рисунок 7 — Лог чат-сервера](../images/lr1/lr1-07-chat-server.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 8"
-    **Ambil screenshot:** Terminal 2 — klien «budi» yang mengirim pesan.
-    **Yang harus terlihat:** `Enter your username: budi`, `[Server] ani joined the chat`,
-    dan pesan masuk dari `ani: ...`
-    **Simpan sebagai:** `docs/images/lr1/lr1-08-chat-client1.png`
-    **Ganti blok ini dengan:** `![Рисунок 8 — Клиент budi](../images/lr1/lr1-08-chat-client1.png)`
+*Рисунок 7 — Лог чат-сервера*
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 9"
-    **Ambil screenshot:** Terminal 3 — klien «ani» yang **menerima** pesan dari budi.
-    **Yang harus terlihat:** baris `budi: halo ani, apa kabar?` — bukti broadcast bekerja
-    **Simpan sebagai:** `docs/images/lr1/lr1-09-chat-client2.png`
-    **Ganti blok ini dengan:** `![Рисунок 9 — Клиент ani получает сообщение](../images/lr1/lr1-09-chat-client2.png)`
+![Рисунок 8 — Клиент budi](../images/lr1/lr1-08-chat-client1.png)
+
+*Рисунок 8 — Клиент budi*
+
+![Рисунок 9 — Клиент ani получает сообщение](../images/lr1/lr1-09-chat-client2.png)
+
+*Рисунок 9 — Клиент ani получает сообщение*
 
 ---
 
@@ -1033,32 +1007,21 @@ Added grade: Physics -> 3
 
 Две оценки по математике находятся в **одной** строке — группировка работает.
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 10"
-    **Ambil screenshot:** Browser — `http://localhost:8080` до добавления оценок.
-    **Yang harus terlihat:** заголовок **Grade Journal**, текст `No grades yet.`
-    dan form Subject / Grade / tombol **Add Grade**
-    **Simpan sebagai:** `docs/images/lr1/lr1-10-grades-get.png`
-    **Ganti blok ini dengan:** `![Рисунок 10 — Пустой журнал (GET)](../images/lr1/lr1-10-grades-get.png)`
+![Рисунок 10 — Пустой журнал (GET)](../images/lr1/lr1-10-grades-get.png)
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 11"
-    **Ambil screenshot:** Browser — после добавления оценок через форму
-    (Math: 5, lalu Math: 4, lalu Physics: 3).
-    **Yang harus terlihat:** tabel dengan baris `Math | 5, 4` dan `Physics | 3` —
-    bukti pengelompokan по предмету
-    **Simpan sebagai:** `docs/images/lr1/lr1-11-grades-post.png`
-    **Ganti blok ini dengan:** `![Рисунок 11 — Журнал после POST](../images/lr1/lr1-11-grades-post.png)`
+*Рисунок 10 — Пустой журнал (GET)*
+
+![Рисунок 11 — Журнал после POST](../images/lr1/lr1-11-grades-post.png)
+
+*Рисунок 11 — Журнал после POST*
 
 ---
 
 ## 9. Структура проекта в файловой системе
 
-!!! warning "📷 SCREENSHOT DI SINI — Рисунок 12"
-    **Ambil screenshot:** VS Code Explorer / Проводник Windows с раскрытой папкой
-    `students/K3340/laboratory_works/Субагио_Сатрио/laboratory_work_1/`
-    **Yang harus terlihat:** все 5 папок заданий `task1_udp` … `task5_web_server`
-    и файлы внутри них
-    **Simpan sebagai:** `docs/images/lr1/lr1-12-structure.png`
-    **Ganti blok ini dengan:** `![Рисунок 12 — Структура проекта](../images/lr1/lr1-12-structure.png)`
+![Рисунок 12 — Структура проекта](../images/lr1/lr1-12-structure.png)
+
+*Рисунок 12 — Структура проекта*
 
 ---
 
