@@ -271,6 +271,41 @@ User (расширенный AbstractUser)
     **Simpan sebagai:** `docs/images/lr2/lr2-17-view-as-client.png`
     **Ganti blok ini dengan:** `![Рисунок 17 — Интерфейс обычного пользователя](../images/lr2/lr2-17-view-as-client.png)`
 
+
+### 12.4 Проверка на реальном PostgreSQL
+
+После настройки базы данных все проверки были повторно выполнены
+**через HTTP-запросы к запущенному `runserver`** (не тестовым клиентом),
+на реальной СУБД PostgreSQL 17:
+
+| Проверка | Результат |
+|----------|-----------|
+| Подключение Django к PostgreSQL | ✅ `db = lab2_tours`, `user = lab2_user` |
+| Таблицы созданы (`\dt`) | ✅ 13 таблиц, владелец `lab2_user` |
+| Данные после `seed_data` | ✅ 9 пользователей, 8 туров, 14 броней, 13 отзывов |
+| Публичные страницы | ✅ `/`, `/register/`, `/login/` → 200 |
+| Вход клиентом `budi` | ✅ редирект на `/`, ссылка «Выйти» появилась |
+| Клиент не видит меню сотрудника | ✅ нет «Проданные туры» и «Админ-панель» |
+| Клиент на `/sold/` → отказ | ✅ редирект на главную |
+| Вход сотрудником `manager_anna` | ✅ появились меню и бейдж «сотрудник» |
+| Отчёт `/sold/` для сотрудника | ✅ 5 стран + строка «Итого» |
+| Админ-панель (superuser) | ✅ 5 разделов → 200 |
+| Поиск `?q=Анталия` | ✅ 1 результат |
+| Фильтр `?country=TR` / `IT` | ✅ по 2 результата |
+| Без фильтра | ✅ 8 туров |
+| Детальная страница + отзывы | ✅ 200, рейтинг отображается |
+| Форма регистрации | ✅ поля паспорта, адреса, национальности |
+
+**Итого: 45 проверок, 0 ошибок.**
+
+!!! warning "📷 SCREENSHOT DI SINI — Рисунок 19"
+    **Ambil screenshot:** Terminal PowerShell setelah menjalankan
+    `psql -U lab2_user -h localhost -d lab2_tours -c "\dt"`
+    **Yang harus terlihat:** daftar 13 tabel (`tours_tour`, `tours_user`,
+    `tours_reservation`, `tours_review`, dan tabel Django lainnya)
+    **Simpan sebagai:** `docs/images/lr2/lr2-19-psql-tables.png`
+    **Ganti blok ini dengan:** `![Рисунок 19 — Таблицы в PostgreSQL](../images/lr2/lr2-19-psql-tables.png)`
+
 !!! warning "📷 SCREENSHOT DI SINI — Рисунок 18"
     **Ambil screenshot:** Login manager_anna, lihat navbar
     **Yang harus terlihat:** menu tambahan Проданные туры + Админ-панель, badge kuning 'сотрудник'
