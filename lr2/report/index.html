@@ -1,0 +1,3606 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Отчёты по лабораторным работам, дисциплина «Веб-программирование»">
+      
+      
+        <meta name="author" content="Субагио Сатрио">
+      
+      
+        <link rel="canonical" href="https://TioSatrio100.github.io/ITMO_ICT_WebDevelopment_2026-2027/lr2/report/">
+      
+      
+        <link rel="prev" href="../../lr1/report/">
+      
+      
+        <link rel="next" href="../../references/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ЛР2. Django - Веб-программирование. Субагио Сатрио. K3340</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-django" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Субагио Сатрио. K3340" class="md-header__button md-logo" aria-label="Веб-программирование. Субагио Сатрио. K3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Субагио Сатрио. K3340
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ЛР2. Django
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Переключить на тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Переключить на тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Переключить на светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Переключить на светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TioSatrio100/ITMO_ICT_WebDevelopment_2026-2027" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TioSatrio100/ITMO_ICT_WebDevelopment_2026-2027
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Субагио Сатрио. K3340" class="md-nav__button md-logo" aria-label="Веб-программирование. Субагио Сатрио. K3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Субагио Сатрио. K3340
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TioSatrio100/ITMO_ICT_WebDevelopment_2026-2027" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TioSatrio100/ITMO_ICT_WebDevelopment_2026-2027
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1. Сокеты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2. Django
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2. Django
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Цель и задачи работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Обоснование выбора варианта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Модель данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Модель данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Состав моделей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Поля модели User
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Поля модели Tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-reservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Поля модели Reservation (ассоциативная сущность)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Поля модели Review
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Схема связей
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Структура проекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Реализация моделей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Реализация моделей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Расширение пользователя
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Тур
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Бронирование — ассоциативная сущность
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Отзыв
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Миграции
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ключевые представления
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Ключевые представления">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Обзор
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Список туров: пагинация, фильтрация, поиск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-cbv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Детальная страница тура (CBV)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-cbv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Создание бронирования (CBV)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Проверка владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Отчёт «проданные туры по странам»
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Шаблоны и разграничение прав
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Шаблоны и разграничение прав">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Наследование шаблонов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Разграничение прав в клиентской части
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Пагинация в шаблоне
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Вывод формы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Аутентификация и регистрация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Аутентификация и регистрация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Форма регистрации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Вход и выход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Защита представлений
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Админ-панель
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Админ-панель">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Регистрация моделей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Подтверждение бронирования (требование ТЗ)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Настройка списков
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Заполнение базы демонстрационными данными
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-2123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Практические работы 2.1–2.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Практические работы 2.1–2.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Практика 2.1 — модели и админка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-22-fbv-cbv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Практика 2.2 — FBV и CBV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Практика 2.3 — расширение пользователя
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Соответствие критериям оценивания
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Соответствие критериям оценивания">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Обязательные требования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Требования для максимального балла
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Результаты автоматической проверки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 Проверка на реальном PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Выводы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Как запустить
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Как запустить">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Требования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Подготовка базы данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 Установка и настройка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 Миграции, данные, запуск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 Основные URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 Запуск практической части
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Приложение А. Скриншоты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Приложение А. Скриншоты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 Структура проекта и админ-панель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 Регистрация и вход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 Каталог туров: список, пагинация, поиск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#154" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 Карточка тура и бронирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#155" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.5 Управление своими бронированиями
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#156" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.6 Отзывы, отчёт и разграничение прав
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#157-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.7 Проверка данных в PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Источники
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Цель и задачи работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Обоснование выбора варианта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Модель данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Модель данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Состав моделей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Поля модели User
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Поля модели Tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-reservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Поля модели Reservation (ассоциативная сущность)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Поля модели Review
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Схема связей
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Структура проекта
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Реализация моделей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Реализация моделей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Расширение пользователя
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Тур
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Бронирование — ассоциативная сущность
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Отзыв
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Миграции
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ключевые представления
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Ключевые представления">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Обзор
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Список туров: пагинация, фильтрация, поиск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-cbv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Детальная страница тура (CBV)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-cbv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Создание бронирования (CBV)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Проверка владельца
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Отчёт «проданные туры по странам»
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Шаблоны и разграничение прав
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Шаблоны и разграничение прав">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Наследование шаблонов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Разграничение прав в клиентской части
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Пагинация в шаблоне
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Вывод формы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Аутентификация и регистрация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Аутентификация и регистрация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Форма регистрации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Вход и выход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Защита представлений
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Админ-панель
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Админ-панель">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Регистрация моделей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Подтверждение бронирования (требование ТЗ)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Настройка списков
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Заполнение базы демонстрационными данными
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-2123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Практические работы 2.1–2.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Практические работы 2.1–2.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Практика 2.1 — модели и админка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-22-fbv-cbv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Практика 2.2 — FBV и CBV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Практика 2.3 — расширение пользователя
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Соответствие критериям оценивания
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Соответствие критериям оценивания">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Обязательные требования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Требования для максимального балла
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Результаты автоматической проверки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 Проверка на реальном PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Выводы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Как запустить
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Как запустить">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Требования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Подготовка базы данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 Установка и настройка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 Миграции, данные, запуск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 Основные URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 Запуск практической части
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Приложение А. Скриншоты
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Приложение А. Скриншоты">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 Структура проекта и админ-панель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 Регистрация и вход
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 Каталог туров: список, пагинация, поиск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#154" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 Карточка тура и бронирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#155" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.5 Управление своими бронированиями
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#156" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.6 Отзывы, отчёт и разграничение прав
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#157-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.7 Проверка данных в PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="2-django">ЛР2. Простой сайт на Django<a class="headerlink" href="#2-django" title="Permanent link">&para;</a></h1>
+<p><strong>Студент:</strong> Субагио Сатрио
+<strong>Группа:</strong> K3340
+<strong>Дисциплина:</strong> Веб-программирование
+<strong>Вариант:</strong> 4 — Список туров туристической фирмы
+<strong>Стек:</strong> Python 3.13, Django 5.2 LTS, PostgreSQL 17, Bootstrap 5.3</p>
+<hr />
+<h2 id="1">1. Цель и задачи работы<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p><strong>Цель</strong> — овладеть практическими навыками и умениями реализации веб-сервисов
+средствами Django.</p>
+<p>Для достижения цели решались следующие задачи:</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Задача</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Выполнить практические работы 2.1, 2.2, 2.3</td>
+<td>Проект <code>simple_django_web_project</code> (автовладельцы)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Реализовать модель данных варианта 4</td>
+<td>4 модели, 2 связи «многие ко многим» через <code>through</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Реализовать клиентские интерфейсы и логику сайта</td>
+<td>9 представлений, 10 шаблонов</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Оформить отчёт средствами MkDocs</td>
+<td>эта страница</td>
+</tr>
+</tbody>
+</table>
+<p>Работа выполнена индивидуально.</p>
+<hr />
+<h2 id="2">2. Обоснование выбора варианта<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p><strong>Вариант 4 — Список туров туристической фирмы.</strong></p>
+<p>По техническому заданию хранится информация о названии тура, турагентстве,
+описании тура, периоде проведения и условиях оплаты. Требуемый функционал:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Требование ТЗ</th>
+<th>Как реализовано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Регистрация новых пользователей</td>
+<td>Представление <code>register</code> + форма <code>RegisterForm</code> на базе <code>UserCreationForm</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Просмотр и бронирование туров; редактирование и удаление своих бронирований</td>
+<td><code>tour_list</code>, <code>tour_detail</code>, <code>ReservationCreate/Update/Delete</code> с проверкой владельца</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Отзывы с датами тура, текстом, рейтингом 1–10 и информацией о комментаторе</td>
+<td>Модель <code>Review</code> + валидаторы <code>MinValueValidator(1)</code> / <code>MaxValueValidator(10)</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Администратор подтверждает бронирование средствами Django-admin</td>
+<td>Модель <code>Reservation</code> + admin action <code>Подтвердить выбранные бронирования</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Таблица всех проданных туров по странам</td>
+<td>Представление <code>sold_tours</code> с агрегацией <code>values('country').annotate(...)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Дополнительно для максимального балла реализованы: стилизация Bootstrap,
+пагинация, фильтрация и поиск, разграничение прав в клиентской части.</p>
+<hr />
+<h2 id="3">3. Модель данных<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="31">3.1 Состав моделей<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Назначение</th>
+<th>Связи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>Пользователь с дополнительными атрибутами</td>
+<td>наследует <code>AbstractUser</code></td>
+</tr>
+<tr>
+<td><code>Tour</code></td>
+<td>Тур туристической фирмы</td>
+<td>1:N → <code>Reservation</code>, 1:N → <code>Review</code></td>
+</tr>
+<tr>
+<td><code>Reservation</code></td>
+<td>Бронирование (ассоциативная сущность)</td>
+<td>N:1 → <code>User</code>, N:1 → <code>Tour</code></td>
+</tr>
+<tr>
+<td><code>Review</code></td>
+<td>Отзыв к туру</td>
+<td>N:1 → <code>Tour</code>, N:1 → <code>User</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-user">3.2 Поля модели <code>User</code><a class="headerlink" href="#32-user" title="Permanent link">&para;</a></h3>
+<p>Пользователь расширен через <code>AbstractUser</code> (практика 2.3) — поля добавлены
+прямо в таблицу пользователей, без отдельной таблицы-профиля.</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code>, <code>password</code>, <code>email</code>, <code>first_name</code>, <code>last_name</code></td>
+<td>наследуются</td>
+<td>Стандартная аутентификация</td>
+</tr>
+<tr>
+<td><code>is_staff</code>, <code>is_superuser</code></td>
+<td>наследуются</td>
+<td>Разграничение прав</td>
+</tr>
+<tr>
+<td><code>passport_number</code></td>
+<td><code>CharField(20)</code></td>
+<td>Номер паспорта</td>
+</tr>
+<tr>
+<td><code>home_address</code></td>
+<td><code>CharField(255)</code></td>
+<td>Домашний адрес</td>
+</tr>
+<tr>
+<td><code>nationality</code></td>
+<td><code>CharField(60)</code></td>
+<td>Национальность</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-tour">3.3 Поля модели <code>Tour</code><a class="headerlink" href="#33-tour" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>CharField(150)</code></td>
+<td>Название тура</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>CharField(120)</code></td>
+<td>Турагентство</td>
+</tr>
+<tr>
+<td><code>country</code></td>
+<td><code>CharField(2, choices)</code></td>
+<td>Страна — нужна для отчёта «по странам»</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>TextField</code></td>
+<td>Описание тура</td>
+</tr>
+<tr>
+<td><code>start_date</code></td>
+<td><code>DateField</code></td>
+<td>Начало периода проведения</td>
+</tr>
+<tr>
+<td><code>end_date</code></td>
+<td><code>DateField</code></td>
+<td>Окончание периода проведения</td>
+</tr>
+<tr>
+<td><code>payment_terms</code></td>
+<td><code>TextField</code></td>
+<td>Условия оплаты</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><code>DecimalField(10, 2)</code></td>
+<td>Стоимость</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>DateTimeField(auto_now_add)</code></td>
+<td>Дата создания записи</td>
+</tr>
+</tbody>
+</table>
+<p>Справочник стран задан через <code>choices</code> — это исключает опечатки, которые
+сломали бы группировку в отчёте:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">COUNTRY_CHOICES</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="p">(</span><span class="s1">'RU'</span><span class="p">,</span> <span class="s1">'Россия'</span><span class="p">),</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="p">(</span><span class="s1">'TR'</span><span class="p">,</span> <span class="s1">'Турция'</span><span class="p">),</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="p">(</span><span class="s1">'EG'</span><span class="p">,</span> <span class="s1">'Египет'</span><span class="p">),</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="p">(</span><span class="s1">'IT'</span><span class="p">,</span> <span class="s1">'Италия'</span><span class="p">),</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">(</span><span class="s1">'JP'</span><span class="p">,</span> <span class="s1">'Япония'</span><span class="p">),</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">(</span><span class="s1">'TH'</span><span class="p">,</span> <span class="s1">'Таиланд'</span><span class="p">),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Свойство <code>duration_days</code> вычисляет длительность тура и не хранится в БД:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nd">@property</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">duration_days</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span>
+</span></code></pre></div>
+<h3 id="34-reservation">3.4 Поля модели <code>Reservation</code> (ассоциативная сущность)<a class="headerlink" href="#34-reservation" title="Permanent link">&para;</a></h3>
+<p>Модель реализует связь «многие ко многим» между <code>User</code> и <code>Tour</code> <strong>через явную
+промежуточную сущность</strong> (практика 2.2), поскольку у связи есть собственные
+атрибуты — количество туристов, статус и дата создания.</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code></td>
+<td><code>ForeignKey(User)</code></td>
+<td><code>related_name='reservations'</code></td>
+</tr>
+<tr>
+<td><code>tour</code></td>
+<td><code>ForeignKey(Tour)</code></td>
+<td><code>related_name='reservations'</code></td>
+</tr>
+<tr>
+<td><code>people_count</code></td>
+<td><code>PositiveIntegerField</code></td>
+<td>Валидаторы 1–20</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>CharField(10, choices)</code></td>
+<td><code>pending</code> / <code>confirmed</code> / <code>cancelled</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>DateTimeField(auto_now_add)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Ограничение уникальности не позволяет забронировать один тур дважды:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">models</span><span class="o">.</span><span class="n">UniqueConstraint</span><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="n">fields</span><span class="o">=</span><span class="p">(</span><span class="s1">'user'</span><span class="p">,</span> <span class="s1">'tour'</span><span class="p">),</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="n">name</span><span class="o">=</span><span class="s1">'unique_user_tour_reservation'</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="p">),</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">]</span>
+</span></code></pre></div>
+<h3 id="35-review">3.5 Поля модели <code>Review</code><a class="headerlink" href="#35-review" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tour</code></td>
+<td><code>ForeignKey(Tour)</code></td>
+<td><code>related_name='reviews'</code></td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td><code>ForeignKey(User)</code></td>
+<td>Информация о комментаторе</td>
+</tr>
+<tr>
+<td><code>tour_date</code></td>
+<td><code>DateField</code></td>
+<td>Даты тура (требование ТЗ)</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>TextField</code></td>
+<td>Текст комментария</td>
+</tr>
+<tr>
+<td><code>comment_type</code></td>
+<td><code>CharField(15, choices)</code></td>
+<td>Тип комментария</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td><code>PositiveIntegerField</code></td>
+<td><strong>Валидаторы 1–10</strong></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>DateTimeField(auto_now_add)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Рейтинг ограничен валидаторами, как требует задание:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">rating</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PositiveIntegerField</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s1">'рейтинг'</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">MaxValueValidator</span><span class="p">(</span><span class="mi">10</span><span class="p">)],</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">help_text</span><span class="o">=</span><span class="s1">'Оценка от 1 до 10'</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="36">3.6 Схема связей<a class="headerlink" href="#36" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>User (расширенный AbstractUser)
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> ├── 1:N ── Reservation ── N:1 ── Tour
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> │            (ассоциативная сущность M:N
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> │             между User и Tour через through)
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> │
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> └── 1:N ── Review ── N:1 ── Tour
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>              (автор отзыва + рейтинг 1-10)
+</span></code></pre></div>
+<hr />
+<h2 id="4">4. Структура проекта<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>laboratory_work_2/
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>├── manage.py
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>├── requirements.txt
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>├── .env.example                 ← шаблон параметров подключения
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>├── .env                         ← реальные секреты (в репозиторий не попадает)
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>├── lab2_project/
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>│   ├── settings.py              ← PostgreSQL, AUTH_USER_MODEL, templates
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>│   └── urls.py                  ← admin, login/logout, include tours
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>├── static/
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>│   └── css/style.css
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>├── templates/
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>│   └── base.html                ← общий каркас с навигацией
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>└── tours/
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    ├── models.py                ← 4 модели
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    ├── admin.py                 ← регистрация + admin actions
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    ├── forms.py                 ← RegisterForm, ReservationForm, ReviewForm
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    ├── views.py                 ← 4 FBV + 5 CBV
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    ├── urls.py
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    ├── management/commands/seed_data.py
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>    ├── migrations/0001_initial.py
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    └── templates/tours/
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>        ├── tour_list.html       ← пагинация + фильтр + поиск
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>        ├── tour_detail.html     ← описание + отзывы + бронь
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>        ├── reservation_form.html
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>        ├── reservation_confirm_delete.html
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        ├── my_reservations.html
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        ├── review_form.html
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        ├── sold_tours.html      ← отчёт по странам (is_staff)
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>        ├── register.html
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>        └── login.html
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Ответственность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models.py</code></td>
+<td>Описание структуры данных, ORM-связи, валидаторы</td>
+</tr>
+<tr>
+<td><code>admin.py</code></td>
+<td>Регистрация моделей, <code>fieldsets</code> пользователя, действия администратора</td>
+</tr>
+<tr>
+<td><code>forms.py</code></td>
+<td><code>ModelForm</code> для бронирования и отзыва, форма регистрации</td>
+</tr>
+<tr>
+<td><code>views.py</code></td>
+<td>Обработка запросов: список, детальная, CRUD, отчёт</td>
+</tr>
+<tr>
+<td><code>urls.py</code></td>
+<td>Маршрутизация URL на представления</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>HTML с подстановкой данных через шаблонный язык</td>
+</tr>
+<tr>
+<td><code>settings.py</code></td>
+<td>Конфигурация БД, приложений, шаблонов, модели пользователя</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. Реализация моделей<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>Модели описаны в <code>tours/models.py</code>.</p>
+<h3 id="51">5.1 Расширение пользователя<a class="headerlink" href="#51" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">AbstractUser</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">models</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">AbstractUser</span><span class="p">):</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="sd">"""Пользователь с дополнительными атрибутами (практика 2.3)."""</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">passport_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="s1">'номер паспорта'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">home_address</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        <span class="s1">'домашний адрес'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">255</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="n">nationality</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="s1">'национальность'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s1">'пользователь'</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s1">'пользователи'</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_full_name</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">username</span>
+</span></code></pre></div>
+<p>Подключение в <code>settings.py</code> — <strong>до первой миграции</strong>, иначе Django продолжит
+использовать стандартную модель:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">AUTH_USER_MODEL</span> <span class="o">=</span> <span class="s1">'tours.User'</span>
+</span></code></pre></div>
+<h3 id="52">5.2 Тур<a class="headerlink" href="#52" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Tour</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">COUNTRY_CHOICES</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="p">(</span><span class="s1">'RU'</span><span class="p">,</span> <span class="s1">'Россия'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'TR'</span><span class="p">,</span> <span class="s1">'Турция'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'EG'</span><span class="p">,</span> <span class="s1">'Египет'</span><span class="p">),</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="p">(</span><span class="s1">'IT'</span><span class="p">,</span> <span class="s1">'Италия'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'JP'</span><span class="p">,</span> <span class="s1">'Япония'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'TH'</span><span class="p">,</span> <span class="s1">'Таиланд'</span><span class="p">),</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="n">name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'название тура'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="n">agency</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'турагентство'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">country</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'страна'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>                               <span class="n">choices</span><span class="o">=</span><span class="n">COUNTRY_CHOICES</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">'RU'</span><span class="p">)</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">description</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s1">'описание тура'</span><span class="p">)</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="n">start_date</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s1">'дата начала тура'</span><span class="p">)</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    <span class="n">end_date</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s1">'дата окончания тура'</span><span class="p">)</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="n">payment_terms</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s1">'условия оплаты'</span><span class="p">)</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="n">price</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DecimalField</span><span class="p">(</span><span class="s1">'стоимость'</span><span class="p">,</span> <span class="n">max_digits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>                                <span class="n">decimal_places</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>                                <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    <span class="n">created_at</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'создан'</span><span class="p">,</span> <span class="n">auto_now_add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s1">'тур'</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s1">'туры'</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>        <span class="n">ordering</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'-start_date'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">)</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_country_display</span><span class="p">()</span><span class="si">}</span><span class="s1">)'</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_absolute_url</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>        <span class="k">return</span> <span class="n">reverse</span><span class="p">(</span><span class="s1">'tour_detail'</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'pk'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">pk</span><span class="p">})</span>
+</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>
+</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>    <span class="nd">@property</span>
+</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">duration_days</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span>
+</span></code></pre></div>
+<p><code>get_country_display()</code> — метод, который Django генерирует автоматически для
+полей с <code>choices</code>: он возвращает второй элемент пары (<code>'Турция'</code>, а не <code>'TR'</code>).</p>
+<h3 id="53">5.3 Бронирование — ассоциативная сущность<a class="headerlink" href="#53" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Reservation</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">STATUS_CHOICES</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="p">(</span><span class="s1">'pending'</span><span class="p">,</span> <span class="s1">'Ожидает подтверждения'</span><span class="p">),</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="p">(</span><span class="s1">'confirmed'</span><span class="p">,</span> <span class="s1">'Подтверждено'</span><span class="p">),</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="p">(</span><span class="s1">'cancelled'</span><span class="p">,</span> <span class="s1">'Отменено'</span><span class="p">),</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">user</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">User</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>                             <span class="n">related_name</span><span class="o">=</span><span class="s1">'reservations'</span><span class="p">,</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>                             <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'пользователь'</span><span class="p">)</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">tour</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">Tour</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>                             <span class="n">related_name</span><span class="o">=</span><span class="s1">'reservations'</span><span class="p">,</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>                             <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'тур'</span><span class="p">)</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">people_count</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PositiveIntegerField</span><span class="p">(</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="s1">'количество туристов'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">MaxValueValidator</span><span class="p">(</span><span class="mi">20</span><span class="p">)])</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'статус'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>                              <span class="n">choices</span><span class="o">=</span><span class="n">STATUS_CHOICES</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">'pending'</span><span class="p">)</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>    <span class="n">created_at</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'создано'</span><span class="p">,</span> <span class="n">auto_now_add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>        <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>            <span class="n">models</span><span class="o">.</span><span class="n">UniqueConstraint</span><span class="p">(</span>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>                <span class="n">fields</span><span class="o">=</span><span class="p">(</span><span class="s1">'user'</span><span class="p">,</span> <span class="s1">'tour'</span><span class="p">),</span>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>                <span class="n">name</span><span class="o">=</span><span class="s1">'unique_user_tour_reservation'</span><span class="p">)</span>
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>        <span class="p">]</span>
+</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>    <span class="nd">@property</span>
+</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">total_price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tour</span><span class="o">.</span><span class="n">price</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">people_count</span>
+</span></code></pre></div>
+<p>Параметр <code>related_name='reservations'</code> даёт удобную навигацию в обе стороны:
+<code>tour.reservations.all()</code> — брони конкретного тура, <code>user.reservations.all()</code> —
+брони конкретного пользователя.</p>
+<h3 id="54">5.4 Отзыв<a class="headerlink" href="#54" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Review</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">COMMENT_TYPES</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="p">(</span><span class="s1">'impression'</span><span class="p">,</span> <span class="s1">'Впечатление'</span><span class="p">),</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        <span class="p">(</span><span class="s1">'service'</span><span class="p">,</span> <span class="s1">'Качество обслуживания'</span><span class="p">),</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="p">(</span><span class="s1">'other'</span><span class="p">,</span> <span class="s1">'Иное'</span><span class="p">),</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="p">)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">tour</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">Tour</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>                             <span class="n">related_name</span><span class="o">=</span><span class="s1">'reviews'</span><span class="p">)</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">author</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">User</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>                               <span class="n">related_name</span><span class="o">=</span><span class="s1">'reviews'</span><span class="p">)</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="n">tour_date</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateField</span><span class="p">(</span><span class="s1">'дата тура'</span><span class="p">)</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="n">text</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s1">'текст комментария'</span><span class="p">)</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>    <span class="n">comment_type</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'тип комментария'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>                                    <span class="n">choices</span><span class="o">=</span><span class="n">COMMENT_TYPES</span><span class="p">,</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>                                    <span class="n">default</span><span class="o">=</span><span class="s1">'impression'</span><span class="p">)</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="n">rating</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PositiveIntegerField</span><span class="p">(</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>        <span class="s1">'рейтинг'</span><span class="p">,</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>        <span class="n">validators</span><span class="o">=</span><span class="p">[</span><span class="n">MinValueValidator</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">MaxValueValidator</span><span class="p">(</span><span class="mi">10</span><span class="p">)],</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>        <span class="n">help_text</span><span class="o">=</span><span class="s1">'Оценка от 1 до 10'</span><span class="p">)</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>    <span class="n">created_at</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'создан'</span><span class="p">,</span> <span class="n">auto_now_add</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="55">5.5 Миграции<a class="headerlink" href="#55" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+</span></code></pre></div>
+<p>Вывод <code>makemigrations</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Migrations for 'tours':
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  tours\migrations\0001_initial.py
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    + Create model Tour
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    + Create model User
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    + Create model Review
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    + Create model Reservation
+</span></code></pre></div>
+<hr />
+<h2 id="6">6. Ключевые представления<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h3 id="61">6.1 Обзор<a class="headerlink" href="#61" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Представление</th>
+<th>Тип</th>
+<th>URL</th>
+<th>Шаблон</th>
+<th>Доступ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>register</code></td>
+<td>FBV</td>
+<td><code>/register/</code></td>
+<td><code>register.html</code></td>
+<td>все</td>
+</tr>
+<tr>
+<td><code>tour_list</code></td>
+<td>FBV + <code>Paginator</code></td>
+<td><code>/</code></td>
+<td><code>tour_list.html</code></td>
+<td>все</td>
+</tr>
+<tr>
+<td><code>TourDetail</code></td>
+<td>CBV <code>DetailView</code></td>
+<td><code>/tour/&lt;pk&gt;/</code></td>
+<td><code>tour_detail.html</code></td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>ReservationCreate</code></td>
+<td>CBV <code>CreateView</code></td>
+<td><code>/tour/&lt;pk&gt;/reserve/</code></td>
+<td><code>reservation_form.html</code></td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>ReservationUpdate</code></td>
+<td>CBV <code>UpdateView</code></td>
+<td><code>/reservation/&lt;pk&gt;/edit/</code></td>
+<td><code>reservation_form.html</code></td>
+<td><strong>владелец</strong></td>
+</tr>
+<tr>
+<td><code>ReservationDelete</code></td>
+<td>CBV <code>DeleteView</code></td>
+<td><code>/reservation/&lt;pk&gt;/delete/</code></td>
+<td><code>reservation_confirm_delete.html</code></td>
+<td><strong>владелец</strong></td>
+</tr>
+<tr>
+<td><code>my_reservations</code></td>
+<td>FBV</td>
+<td><code>/my/reservations/</code></td>
+<td><code>my_reservations.html</code></td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>ReviewCreate</code></td>
+<td>CBV <code>CreateView</code></td>
+<td><code>/tour/&lt;pk&gt;/review/</code></td>
+<td><code>review_form.html</code></td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>sold_tours</code></td>
+<td>FBV + <code>aggregate</code></td>
+<td><code>/sold/</code></td>
+<td><code>sold_tours.html</code></td>
+<td><strong><code>is_staff</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="62">6.2 Список туров: пагинация, фильтрация, поиск<a class="headerlink" href="#62" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">tour_list</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">tours</span> <span class="o">=</span> <span class="n">Tour</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">query</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'q'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">country</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'country'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">date_from</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'date_from'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="k">if</span> <span class="n">query</span><span class="p">:</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>        <span class="n">tours</span> <span class="o">=</span> <span class="n">tours</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>            <span class="n">Q</span><span class="p">(</span><span class="n">name__icontains</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>            <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">agency__icontains</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>            <span class="o">|</span> <span class="n">Q</span><span class="p">(</span><span class="n">description__icontains</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="p">)</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="k">if</span> <span class="n">country</span><span class="p">:</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>        <span class="n">tours</span> <span class="o">=</span> <span class="n">tours</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">country</span><span class="o">=</span><span class="n">country</span><span class="p">)</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>    <span class="k">if</span> <span class="n">date_from</span><span class="p">:</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="n">tours</span> <span class="o">=</span> <span class="n">tours</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">start_date__gte</span><span class="o">=</span><span class="n">date_from</span><span class="p">)</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="n">paginator</span> <span class="o">=</span> <span class="n">Paginator</span><span class="p">(</span><span class="n">tours</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>    <span class="n">page_obj</span> <span class="o">=</span> <span class="n">paginator</span><span class="o">.</span><span class="n">get_page</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'page'</span><span class="p">))</span>
+</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>
+</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'tours/tour_list.html'</span><span class="p">,</span> <span class="p">{</span>
+</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>        <span class="s1">'page_obj'</span><span class="p">:</span> <span class="n">page_obj</span><span class="p">,</span>
+</span><span id="__span-13-24"><a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>        <span class="s1">'tour_list'</span><span class="p">:</span> <span class="n">page_obj</span><span class="o">.</span><span class="n">object_list</span><span class="p">,</span>
+</span><span id="__span-13-25"><a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="s1">'countries'</span><span class="p">:</span> <span class="n">Tour</span><span class="o">.</span><span class="n">COUNTRY_CHOICES</span><span class="p">,</span>
+</span><span id="__span-13-26"><a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>        <span class="s1">'query'</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span>
+</span><span id="__span-13-27"><a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>        <span class="s1">'selected_country'</span><span class="p">:</span> <span class="n">country</span><span class="p">,</span>
+</span><span id="__span-13-28"><a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>        <span class="s1">'date_from'</span><span class="p">:</span> <span class="n">date_from</span><span class="p">,</span>
+</span><span id="__span-13-29"><a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="s1">'total_count'</span><span class="p">:</span> <span class="n">tours</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span>
+</span><span id="__span-13-30"><a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>    <span class="p">})</span>
+</span></code></pre></div>
+<p><code>Q(...)</code> с оператором <code>|</code> строит одно SQL-условие с <code>OR</code> по трём полям —
+поиск идёт одновременно по названию, агентству и описанию (рисунок 9).</p>
+<h3 id="63-cbv">6.3 Детальная страница тура (CBV)<a class="headerlink" href="#63-cbv" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">TourDetail</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">DetailView</span><span class="p">):</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Tour</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">template_name</span> <span class="o">=</span> <span class="s1">'tours/tour_detail.html'</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">context_object_name</span> <span class="o">=</span> <span class="s1">'tour'</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="n">context</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_context_data</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>        <span class="n">tour</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        <span class="n">context</span><span class="p">[</span><span class="s1">'reviews'</span><span class="p">]</span> <span class="o">=</span> <span class="n">tour</span><span class="o">.</span><span class="n">reviews</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'author'</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>        <span class="n">context</span><span class="p">[</span><span class="s1">'reviews_count'</span><span class="p">]</span> <span class="o">=</span> <span class="n">tour</span><span class="o">.</span><span class="n">reviews</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        <span class="c1"># Средняя оценка: сумма / количество</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>        <span class="n">total</span> <span class="o">=</span> <span class="n">tour</span><span class="o">.</span><span class="n">reviews</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">avg</span><span class="o">=</span><span class="n">Sum</span><span class="p">(</span><span class="s1">'rating'</span><span class="p">))[</span><span class="s1">'avg'</span><span class="p">]</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        <span class="n">context</span><span class="p">[</span><span class="s1">'avg_rating'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>            <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="n">context</span><span class="p">[</span><span class="s1">'reviews_count'</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>            <span class="k">if</span> <span class="n">total</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>        <span class="p">)</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>        <span class="n">context</span><span class="p">[</span><span class="s1">'my_reservation'</span><span class="p">]</span> <span class="o">=</span> <span class="n">tour</span><span class="o">.</span><span class="n">reservations</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>            <span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>        <span class="k">return</span> <span class="n">context</span>
+</span></code></pre></div>
+<p><code>select_related('author')</code> выполняет <code>JOIN</code> и избавляет от N+1 запроса при
+выводе имени автора каждого отзыва. Страница целиком показана на рисунке 10.</p>
+<h3 id="64-cbv">6.4 Создание бронирования (CBV)<a class="headerlink" href="#64-cbv" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ReservationCreate</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">CreateView</span><span class="p">):</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Reservation</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">form_class</span> <span class="o">=</span> <span class="n">ReservationForm</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">template_name</span> <span class="o">=</span> <span class="s1">'tours/reservation_form.html'</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tour</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Tour</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">'pk'</span><span class="p">])</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>        <span class="n">form</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>   <span class="c1"># владелец = текущий пользователь</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>        <span class="n">form</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">tour</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tour</span>           <span class="c1"># тур из URL</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>                         <span class="s1">'Бронирование создано и ожидает подтверждения.'</span><span class="p">)</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">form_valid</span><span class="p">(</span><span class="n">form</span><span class="p">)</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_success_url</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>        <span class="k">return</span> <span class="n">reverse_lazy</span><span class="p">(</span><span class="s1">'tour_detail'</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'pk'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">tour</span><span class="o">.</span><span class="n">pk</span><span class="p">})</span>
+</span></code></pre></div>
+<p>Пользователь и тур <strong>не приходят из формы</strong> — они подставляются на сервере.
+Это защищает от подмены: клиент не может забронировать тур от чужого имени,
+даже если изменит HTML-форму.</p>
+<h3 id="65">6.5 Проверка владельца<a class="headerlink" href="#65" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ReservationUpdate</span><span class="p">(</span><span class="n">LoginRequiredMixin</span><span class="p">,</span> <span class="n">UserPassesTestMixin</span><span class="p">,</span> <span class="n">UpdateView</span><span class="p">):</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Reservation</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">form_class</span> <span class="o">=</span> <span class="n">ReservationForm</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">test_func</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>        <span class="n">reservation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>        <span class="k">return</span> <span class="n">reservation</span><span class="o">.</span><span class="n">user</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+</span></code></pre></div>
+<p><code>UserPassesTestMixin</code> вызывает <code>test_func()</code> до обработки запроса. Если условие
+ложно, пользователь получает <code>403 Forbidden</code> — редактировать чужое
+бронирование невозможно, даже зная прямой URL.</p>
+<h3 id="66">6.6 Отчёт «проданные туры по странам»<a class="headerlink" href="#66" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nd">@login_required</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">sold_tours</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_staff</span><span class="p">:</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'Доступ к отчёту есть только у сотрудников.'</span><span class="p">)</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'tour_list'</span><span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>        <span class="n">Tour</span><span class="o">.</span><span class="n">objects</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>        <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">reservations__status</span><span class="o">=</span><span class="s1">'confirmed'</span><span class="p">)</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>        <span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s1">'country'</span><span class="p">)</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>        <span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>            <span class="n">tours_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="n">distinct</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>            <span class="n">reservations_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'reservations'</span><span class="p">,</span> <span class="n">distinct</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>            <span class="n">tourists</span><span class="o">=</span><span class="n">Sum</span><span class="p">(</span><span class="s1">'reservations__people_count'</span><span class="p">),</span>
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>            <span class="n">revenue</span><span class="o">=</span><span class="n">Sum</span><span class="p">(</span><span class="s1">'price'</span><span class="p">),</span>
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>        <span class="p">)</span>
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>        <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'-reservations_count'</span><span class="p">)</span>
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<p><code>values('country')</code> задаёт группировку (<code>GROUP BY country</code>), а <code>annotate()</code>
+добавляет агрегаты к каждой группе. <code>distinct=True</code> обязателен: без него
+<code>Count</code> посчитает строки после <code>JOIN</code> и завысит числа.</p>
+<p>Фактический результат на демонстрационных данных (рисунок 16):</p>
+<table>
+<thead>
+<tr>
+<th>Страна</th>
+<th>Туров</th>
+<th>Броней</th>
+<th>Туристов</th>
+<th>Выручка, ₽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Египет</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>380 000</td>
+</tr>
+<tr>
+<td>Турция</td>
+<td>2</td>
+<td>3</td>
+<td>7</td>
+<td>220 000</td>
+</tr>
+<tr>
+<td>Япония</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>396 000</td>
+</tr>
+<tr>
+<td>Таиланд</td>
+<td>1</td>
+<td>2</td>
+<td>7</td>
+<td>192 000</td>
+</tr>
+<tr>
+<td>Италия</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>134 500</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td>—</td>
+<td><strong>11</strong></td>
+<td><strong>25</strong></td>
+<td><strong>1 322 500</strong></td>
+</tr>
+</tbody>
+</table>
+<p>В отчёт попадают только бронирования со статусом <code>confirmed</code>. Сразу после
+<code>seed_data</code> таких записей 10 из 14, затем одна бронь (Япония) была дополнительно
+подтверждена действием администратора — поэтому на рисунке 16 в таблице
+11 броней и 25 туристов, а брони со статусами <code>pending</code> и <code>cancelled</code>
+в расчёт не входят.</p>
+<div class="admonition note">
+<p class="admonition-title">Особенность расчёта выручки</p>
+<p><code>Sum('price')</code> суммирует стоимость тура по строкам после <code>JOIN</code>, поэтому
+при нескольких подтверждённых бронированиях одного и того же тура его цена
+учитывается несколько раз. Для точного расчёта суммы по количеству
+туристов выражение нужно заменить на
+<code>Sum(F('price') * F('reservations__people_count'))</code>. В отчёте показатель
+используется как оценочный.</p>
+</div>
+<hr />
+<h2 id="7">7. Шаблоны и разграничение прав<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<h3 id="71">7.1 Наследование шаблонов<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
+<p>Все страницы наследуют <code>base.html</code>, где вынесены навигация, сообщения и
+подключение Bootstrap:</p>
+<div class="language-django highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="cp">{%</span> <span class="k">extends</span> <span class="s1">'base.html'</span> <span class="cp">%}</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="cp">{%</span> <span class="k">block</span> <span class="nv">content</span> <span class="cp">%}</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="x">&lt;h1 class="h3 mb-3"&gt;Туры&lt;/h1&gt;</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="x">...</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="cp">{%</span> <span class="k">endblock</span> <span class="cp">%}</span>
+</span></code></pre></div>
+<p>Это устраняет дублирование: навигация и стили описаны один раз.</p>
+<h3 id="72">7.2 Разграничение прав в клиентской части<a class="headerlink" href="#72" title="Permanent link">&para;</a></h3>
+<p>Требование методических указаний: разделение действий администратора и
+обычного пользователя должно быть <strong>в интерфейсе</strong>, а не только в админке.</p>
+<p>Навигация в <code>base.html</code>:</p>
+<div class="language-django highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="cp">{%</span> <span class="k">if</span> <span class="nv">user.is_authenticated</span> <span class="cp">%}</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="x">  &lt;li class="nav-item"&gt;</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="x">    &lt;a class="nav-link" href="</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">'my_reservations'</span> <span class="cp">%}</span><span class="x">"&gt;Мои бронирования&lt;/a&gt;</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="x">  &lt;/li&gt;</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="cp">{%</span> <span class="k">if</span> <span class="nv">user.is_staff</span> <span class="cp">%}</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="x">  &lt;li class="nav-item"&gt;</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="x">    &lt;a class="nav-link" href="</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">'sold_tours'</span> <span class="cp">%}</span><span class="x">"&gt;Проданные туры&lt;/a&gt;</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="x">  &lt;/li&gt;</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="x">  &lt;li class="nav-item"&gt;</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="x">    &lt;a class="nav-link" href="/admin/"&gt;Админ-панель&lt;/a&gt;</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="x">  &lt;/li&gt;</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</span></code></pre></div>
+<p>Результат: обычный пользователь видит только «Туры» и «Мои бронирования»
+(рисунок 17), сотрудник — дополнительно «Проданные туры» и «Админ-панель»
+(рисунок 18). В шапке рядом с именем сотрудника выводится бейдж <code>сотрудник</code>.</p>
+<p>Проверка выполняется и на сервере: представление <code>sold_tours</code> возвращает
+редирект для не-сотрудников. Скрытый пункт меню — удобство, а не защита.</p>
+<h3 id="73">7.3 Пагинация в шаблоне<a class="headerlink" href="#73" title="Permanent link">&para;</a></h3>
+<div class="language-django highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">{%</span> <span class="k">if</span> <span class="nv">page_obj.paginator.num_pages</span> <span class="o">&gt;</span> <span class="m">1</span> <span class="cp">%}</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="x">  &lt;ul class="pagination justify-content-center"&gt;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">num</span> <span class="k">in</span> <span class="nv">page_obj.paginator.page_range</span> <span class="cp">%}</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="x">      &lt;li class="page-item </span><span class="cp">{%</span> <span class="k">if</span> <span class="nv">num</span> <span class="o">==</span> <span class="nv">page_obj.number</span> <span class="cp">%}</span><span class="x">active</span><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span><span class="x">"&gt;</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="x">        &lt;a class="page-link"</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="x">           href="?page=</span><span class="cp">{{</span> <span class="nv">num</span> <span class="cp">}}</span><span class="x">&amp;q=</span><span class="cp">{{</span> <span class="nv">query</span> <span class="cp">}}</span><span class="x">&amp;country=</span><span class="cp">{{</span> <span class="nv">selected_country</span> <span class="cp">}}</span><span class="x">"&gt;</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="x">          </span><span class="cp">{{</span> <span class="nv">num</span> <span class="cp">}}</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="x">        &lt;/a&gt;</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="x">      &lt;/li&gt;</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="x">  &lt;/ul&gt;</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</span></code></pre></div>
+<p>Параметры фильтра передаются в ссылках пагинации — иначе при переходе на
+следующую страницу фильтр сбрасывался бы. Работа пагинации показана на
+рисунке 8.</p>
+<h3 id="74">7.4 Вывод формы<a class="headerlink" href="#74" title="Permanent link">&para;</a></h3>
+<p>Поля формы обходятся циклом, что даёт одинаковое оформление для всех форм
+и автоматический вывод ошибок валидации:</p>
+<div class="language-django highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="cp">{%</span> <span class="k">for</span> <span class="nv">field</span> <span class="k">in</span> <span class="nv">form</span> <span class="cp">%}</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="x">  &lt;div class="mb-3"&gt;</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="x">    &lt;label class="form-label"&gt;</span><span class="cp">{{</span> <span class="nv">field.label</span> <span class="cp">}}</span><span class="x">&lt;/label&gt;</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="x">    </span><span class="cp">{{</span> <span class="nv">field</span> <span class="cp">}}</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">for</span> <span class="nv">error</span> <span class="k">in</span> <span class="nv">field.errors</span> <span class="cp">%}</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="x">      &lt;div class="text-danger small"&gt;</span><span class="cp">{{</span> <span class="nv">error</span> <span class="cp">}}</span><span class="x">&lt;/div&gt;</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="x">    </span><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="x">  &lt;/div&gt;</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</span></code></pre></div>
+<hr />
+<h2 id="8">8. Аутентификация и регистрация<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<h3 id="81">8.1 Форма регистрации<a class="headerlink" href="#81" title="Permanent link">&para;</a></h3>
+<p><code>RegisterForm</code> наследует <code>UserCreationForm</code> (там уже реализована проверка
+пароля и его хеширование) и добавляет поля расширенной модели (рисунок 5):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">RegisterForm</span><span class="p">(</span><span class="n">UserCreationForm</span><span class="p">):</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">User</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>        <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'username'</span><span class="p">,</span> <span class="s1">'first_name'</span><span class="p">,</span> <span class="s1">'last_name'</span><span class="p">,</span> <span class="s1">'email'</span><span class="p">,</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>                  <span class="s1">'passport_number'</span><span class="p">,</span> <span class="s1">'home_address'</span><span class="p">,</span> <span class="s1">'nationality'</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="82">8.2 Вход и выход<a class="headerlink" href="#82" title="Permanent link">&para;</a></h3>
+<p>Используются встроенные представления Django — писать свои не требуется:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">path</span><span class="p">(</span><span class="s1">'login/'</span><span class="p">,</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>     <span class="n">auth_views</span><span class="o">.</span><span class="n">LoginView</span><span class="o">.</span><span class="n">as_view</span><span class="p">(</span><span class="n">template_name</span><span class="o">=</span><span class="s1">'tours/login.html'</span><span class="p">),</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>     <span class="n">name</span><span class="o">=</span><span class="s1">'login'</span><span class="p">),</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="n">path</span><span class="p">(</span><span class="s1">'logout/'</span><span class="p">,</span> <span class="n">auth_views</span><span class="o">.</span><span class="n">LogoutView</span><span class="o">.</span><span class="n">as_view</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'logout'</span><span class="p">),</span>
+</span></code></pre></div>
+<p>В <code>settings.py</code> заданы перенаправления:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">LOGIN_URL</span> <span class="o">=</span> <span class="s1">'login'</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">LOGIN_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'tour_list'</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">LOGOUT_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'tour_list'</span>
+</span></code></pre></div>
+<h3 id="83">8.3 Защита представлений<a class="headerlink" href="#83" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Механизм</th>
+<th>Где применён</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LoginRequiredMixin</code></td>
+<td><code>TourDetail</code>, <code>ReservationCreate/Update/Delete</code>, <code>ReviewCreate</code></td>
+<td>Перенаправляет анонимного пользователя на страницу входа</td>
+</tr>
+<tr>
+<td><code>@login_required</code></td>
+<td><code>my_reservations</code>, <code>sold_tours</code></td>
+<td>То же для функциональных представлений</td>
+</tr>
+<tr>
+<td><code>UserPassesTestMixin</code></td>
+<td><code>ReservationUpdate</code>, <code>ReservationDelete</code></td>
+<td>Проверяет, что запись принадлежит текущему пользователю</td>
+</tr>
+<tr>
+<td>Проверка <code>is_staff</code></td>
+<td><code>sold_tours</code></td>
+<td>Закрывает отчёт от обычных пользователей</td>
+</tr>
+</tbody>
+</table>
+<p>Проверено: анонимный запрос к <code>/tour/&lt;pk&gt;/</code> возвращает <code>302</code> (редирект на
+вход), а запрос обычного пользователя к <code>/sold/</code> — тоже <code>302</code>.</p>
+<hr />
+<h2 id="9-">9. Админ-панель<a class="headerlink" href="#9-" title="Permanent link">&para;</a></h2>
+<h3 id="91">9.1 Регистрация моделей<a class="headerlink" href="#91" title="Permanent link">&para;</a></h3>
+<p>Все четыре модели зарегистрированы в <code>tours/admin.py</code> (рисунок 2). Для
+расширенного пользователя стандартная форма дополнена секцией с новыми полями:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nd">@admin</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">User</span><span class="p">)</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">UserAdmin</span><span class="p">(</span><span class="n">BaseUserAdmin</span><span class="p">):</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    <span class="n">list_display</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'username'</span><span class="p">,</span> <span class="s1">'last_name'</span><span class="p">,</span> <span class="s1">'first_name'</span><span class="p">,</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>                    <span class="s1">'nationality'</span><span class="p">,</span> <span class="s1">'is_staff'</span><span class="p">,</span> <span class="s1">'is_superuser'</span><span class="p">)</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>    <span class="n">fieldsets</span> <span class="o">=</span> <span class="n">BaseUserAdmin</span><span class="o">.</span><span class="n">fieldsets</span> <span class="o">+</span> <span class="p">(</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>        <span class="p">(</span><span class="s1">'Дополнительная информация'</span><span class="p">,</span> <span class="p">{</span>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>            <span class="s1">'fields'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'passport_number'</span><span class="p">,</span> <span class="s1">'home_address'</span><span class="p">,</span> <span class="s1">'nationality'</span><span class="p">),</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>        <span class="p">}),</span>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>    <span class="p">)</span>
+</span></code></pre></div>
+<h3 id="92">9.2 Подтверждение бронирования (требование ТЗ)<a class="headerlink" href="#92" title="Permanent link">&para;</a></h3>
+<p>Администратор подтверждает бронирование <strong>средствами Django-admin</strong> —
+через действие над выделенными записями:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nd">@admin</span><span class="o">.</span><span class="n">action</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s1">'Подтвердить выбранные бронирования'</span><span class="p">)</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">confirm_reservations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">queryset</span><span class="p">):</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">updated</span> <span class="o">=</span> <span class="n">queryset</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s1">'confirmed'</span><span class="p">)</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">message_user</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'Подтверждено бронирований: </span><span class="si">{</span><span class="n">updated</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Порядок работы администратора:</p>
+<ol>
+<li>Открыть <code>/admin/tours/reservation/</code></li>
+<li>Выделить нужные бронирования чекбоксами</li>
+<li>Выбрать в выпадающем списке «Подтвердить выбранные бронирования»</li>
+<li>Нажать «Выполнить»</li>
+</ol>
+<p>После этого записи получают статус «Подтверждено» и попадают в отчёт
+<code>/sold/</code>. Дополнительно реализовано обратное действие «Отменить». Ход
+выполнения действия показан на рисунке 4.</p>
+<h3 id="93">9.3 Настройка списков<a class="headerlink" href="#93" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th><code>list_display</code></th>
+<th><code>list_filter</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tour</code></td>
+<td>название, агентство, страна, даты, цена, число броней</td>
+<td>страна, агентство, дата начала</td>
+</tr>
+<tr>
+<td><code>Reservation</code></td>
+<td>пользователь, тур, человек, статус, сумма</td>
+<td>статус, страна тура, дата</td>
+</tr>
+<tr>
+<td><code>Review</code></td>
+<td>тур, автор, рейтинг, тип, дата тура</td>
+<td>рейтинг, тип, страна</td>
+</tr>
+</tbody>
+</table>
+<p>В карточку тура встроен <code>TabularInline</code> с его бронированиями, в карточку
+автомобиля (в практической части) — с периодами владения.</p>
+<hr />
+<h2 id="10">10. Заполнение базы демонстрационными данными<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
+<p>Команда <code>seed_data</code> создаёт готовый набор данных для проверки и скриншотов:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>python<span class="w"> </span>manage.py<span class="w"> </span>seed_data
+</span></code></pre></div>
+<p>Вывод:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Создание пользователей...
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>Создание туров...
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>Создание бронирований...
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>Создание отзывов...
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>Готово. Пользователей: 9, туров: 8, бронирований: 14, отзывов: 13.
+</span></code></pre></div>
+<p>Состав данных:</p>
+<table>
+<thead>
+<tr>
+<th>Сущность</th>
+<th>Количество</th>
+<th>Детали</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Пользователи</td>
+<td>9</td>
+<td>1 суперпользователь, 2 сотрудника, 6 клиентов</td>
+</tr>
+<tr>
+<td>Туры</td>
+<td>8</td>
+<td>5 стран: Турция, Египет, Италия, Япония, Таиланд</td>
+</tr>
+<tr>
+<td>Бронирования</td>
+<td>14</td>
+<td>10 подтверждено, 3 ожидают, 1 отменено</td>
+</tr>
+<tr>
+<td>Отзывы</td>
+<td>13</td>
+<td>Рейтинги от 6 до 10</td>
+</tr>
+</tbody>
+</table>
+<p>Учётные записи для демонстрации:</p>
+<table>
+<thead>
+<tr>
+<th>Логин</th>
+<th>Пароль</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admin</code></td>
+<td><code>admin12345</code></td>
+<td>Суперпользователь</td>
+</tr>
+<tr>
+<td><code>manager_anna</code></td>
+<td><code>pass12345</code></td>
+<td>Сотрудник (<code>is_staff</code>)</td>
+</tr>
+<tr>
+<td><code>budi</code></td>
+<td><code>pass12345</code></td>
+<td>Обычный клиент</td>
+</tr>
+</tbody>
+</table>
+<p>Команда идемпотентна — повторный запуск не создаёт дубликатов. Именно эти
+данные видны на рисунках 7–19.</p>
+<hr />
+<h2 id="11-2123">11. Практические работы 2.1–2.3<a class="headerlink" href="#11-2123" title="Permanent link">&para;</a></h2>
+<p>Практическая часть выполнена в отдельном проекте
+<code>practical_works/simple_django_web_project</code> (предметная область —
+автовладельцы).</p>
+<h3 id="111-21">11.1 Практика 2.1 — модели и админка<a class="headerlink" href="#111-21" title="Permanent link">&para;</a></h3>
+<p>Модели <code>CarOwner</code>, <code>Car</code>, <code>Ownership</code>. Связь «многие ко многим» между
+автомобилем и владельцем реализована через явную промежуточную модель
+<code>Ownership</code> с датами начала и окончания владения:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    <span class="n">brand</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'марка'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">BRAND_CHOICES</span><span class="p">)</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="n">model_name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'модель'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>    <span class="n">state_number</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'госномер'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>    <span class="n">year</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">PositiveIntegerField</span><span class="p">(</span><span class="s1">'год выпуска'</span><span class="p">)</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>    <span class="n">owners</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">(</span><span class="n">CarOwner</span><span class="p">,</span> <span class="n">through</span><span class="o">=</span><span class="s1">'Ownership'</span><span class="p">,</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>                                    <span class="n">related_name</span><span class="o">=</span><span class="s1">'cars'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Все модели зарегистрированы в админке, создан суперпользователь.</p>
+<h3 id="112-22-fbv-cbv">11.2 Практика 2.2 — FBV и CBV<a class="headerlink" href="#112-22-fbv-cbv" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Что реализовано</th>
+<th>Тип</th>
+<th>Проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Список владельцев</td>
+<td>FBV</td>
+<td><code>GET /</code> → 200</td>
+</tr>
+<tr>
+<td>Форма создания владельца</td>
+<td>FBV + <code>ModelForm</code></td>
+<td><code>POST</code> → 302, запись создана</td>
+</tr>
+<tr>
+<td>Список автомобилей</td>
+<td><code>ListView</code></td>
+<td><code>GET /cars/</code> → 200</td>
+</tr>
+<tr>
+<td>Автомобиль по id</td>
+<td><code>DetailView</code></td>
+<td><code>GET /cars/1/</code> → 200</td>
+</tr>
+<tr>
+<td>Создание автомобиля</td>
+<td><code>CreateView</code></td>
+<td><code>POST</code> → 302</td>
+</tr>
+<tr>
+<td>Редактирование</td>
+<td><code>UpdateView</code></td>
+<td><code>GET /cars/1/update/</code> → 200</td>
+</tr>
+<tr>
+<td>Удаление</td>
+<td><code>DeleteView</code></td>
+<td><code>GET /cars/1/delete/</code> → 200</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-23">11.3 Практика 2.3 — расширение пользователя<a class="headerlink" href="#113-23" title="Permanent link">&para;</a></h3>
+<p>Владелец автомобиля стал пользователем: модель <code>User</code> наследует
+<code>AbstractUser</code> и содержит номер паспорта, домашний адрес и национальность.
+Новые поля отображаются в Django-admin через дополненные <code>fieldsets</code>.</p>
+<hr />
+<h2 id="12">12. Соответствие критериям оценивания<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<h3 id="121">12.1 Обязательные требования<a class="headerlink" href="#121" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Требование</th>
+<th>Реализация</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Django + MVC/MVT</td>
+<td>Приложения <code>tours</code>, <code>lab2_project</code></td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Шаблонизация</td>
+<td>10 шаблонов, наследование от <code>base.html</code></td>
+<td>Да</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>ENGINE = django.db.backends.postgresql</code>, параметры из <code>.env</code></td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Соответствие варианту 4</td>
+<td>Все 5 пунктов ТЗ выполнены</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Работа индивидуально</td>
+<td>—</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Отчёт средствами MkDocs</td>
+<td>эта страница</td>
+<td>Да</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122">12.2 Требования для максимального балла<a class="headerlink" href="#122" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Требование</th>
+<th>Где реализовано</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Стилизация интерфейса</strong></td>
+<td>Bootstrap 5.3 + <code>static/css/style.css</code></td>
+<td>Да</td>
+</tr>
+<tr>
+<td><strong>Пагинация</strong></td>
+<td><code>Paginator(tours, 6)</code> в <code>tour_list</code>, вывод в шаблоне</td>
+<td>Да, проверено: 2 страницы по 6 из 8</td>
+</tr>
+<tr>
+<td><strong>Фильтрация и поиск</strong></td>
+<td><code>Q()</code> по 3 полям, фильтр по стране и дате</td>
+<td>Да, проверено: <code>?q=Анталия</code> даёт 1, <code>?country=TR</code> даёт 2</td>
+</tr>
+<tr>
+<td><strong>Разграничение прав в клиенте</strong></td>
+<td><code>{% if user.is_staff %}</code> в навигации + проверка на сервере</td>
+<td>Да, проверено: клиент получает 302, сотрудник 200</td>
+</tr>
+</tbody>
+</table>
+<h3 id="123">12.3 Результаты автоматической проверки<a class="headerlink" href="#123" title="Permanent link">&para;</a></h3>
+<p>Все страницы проверены тестовым клиентом Django — <strong>24 проверки, 0 ошибок</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Проверок</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публичные страницы</td>
+<td>4</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Вход клиентом и доступ</td>
+<td>4</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Фильтрация и поиск</td>
+<td>4</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Пагинация</td>
+<td>2</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Создание бронирования</td>
+<td>1</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Создание отзыва + валидация рейтинга 1–10</td>
+<td>3</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Отчёт для сотрудника</td>
+<td>1</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Регистрация пользователя</td>
+<td>2</td>
+<td>Да</td>
+</tr>
+<tr>
+<td>Админ-панель (4 модели)</td>
+<td>5</td>
+<td>Да</td>
+</tr>
+</tbody>
+</table>
+<p>Практическая часть проверена отдельно — <strong>13 проверок, 0 ошибок</strong>.</p>
+<h3 id="124-postgresql">12.4 Проверка на реальном PostgreSQL<a class="headerlink" href="#124-postgresql" title="Permanent link">&para;</a></h3>
+<p>После настройки базы данных все проверки были повторно выполнены
+<strong>через HTTP-запросы к запущенному <code>runserver</code></strong> (не тестовым клиентом),
+на реальной СУБД PostgreSQL 17:</p>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Подключение Django к PostgreSQL</td>
+<td>Работает: <code>db = lab2_tours</code>, <code>user = lab2_user</code></td>
+</tr>
+<tr>
+<td>Таблицы созданы (<code>\dt</code>)</td>
+<td>13 таблиц, владелец <code>lab2_user</code></td>
+</tr>
+<tr>
+<td>Данные после <code>seed_data</code></td>
+<td>9 пользователей, 8 туров, 14 броней, 13 отзывов (рисунок 19)</td>
+</tr>
+<tr>
+<td>Публичные страницы</td>
+<td><code>/</code>, <code>/register/</code>, <code>/login/</code> возвращают 200</td>
+</tr>
+<tr>
+<td>Вход клиентом <code>budi</code></td>
+<td>Редирект на <code>/</code>, появилась ссылка «Выйти»</td>
+</tr>
+<tr>
+<td>Клиент не видит меню сотрудника</td>
+<td>Нет «Проданные туры» и «Админ-панель»</td>
+</tr>
+<tr>
+<td>Клиент на <code>/sold/</code> получает отказ</td>
+<td>Редирект на главную</td>
+</tr>
+<tr>
+<td>Вход сотрудником <code>manager_anna</code></td>
+<td>Появились меню и бейдж «сотрудник»</td>
+</tr>
+<tr>
+<td>Отчёт <code>/sold/</code> для сотрудника</td>
+<td>5 стран и строка «Итого»</td>
+</tr>
+<tr>
+<td>Админ-панель (superuser)</td>
+<td>5 разделов, все возвращают 200 (рисунок 2)</td>
+</tr>
+<tr>
+<td>Поиск <code>?q=Анталия</code></td>
+<td>1 результат (рисунок 9)</td>
+</tr>
+<tr>
+<td>Фильтр <code>?country=TR</code> / <code>IT</code></td>
+<td>По 2 результата</td>
+</tr>
+<tr>
+<td>Без фильтра</td>
+<td>8 туров</td>
+</tr>
+<tr>
+<td>Детальная страница + отзывы</td>
+<td>200, рейтинг отображается</td>
+</tr>
+<tr>
+<td>Форма регистрации</td>
+<td>Поля паспорта, адреса, национальности на месте</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Итого: 45 проверок, 0 ошибок.</strong> Скриншоты в приложении А (раздел 15) получены
+в ходе этой же сессии: рисунки 17 и 18 показывают разницу прав клиента и
+сотрудника, рисунок 16 — отчёт для сотрудника, рисунки 8 и 9 — пагинацию и
+поиск, рисунок 19 — хранение данных в PostgreSQL.</p>
+<hr />
+<h2 id="13">13. Выводы<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
+<p>В ходе лабораторной работы получены следующие результаты.</p>
+<ol>
+<li>
+<p><strong>Паттерн MVT разделяет ответственность.</strong> Модели описывают структуру
+   данных, представления — логику, шаблоны — отображение. Благодаря этому
+   добавление нового представления не требует правки существующих шаблонов.</p>
+</li>
+<li>
+<p><strong>Расширение пользователя через <code>AbstractUser</code> — правильный выбор,</strong> когда
+   стандартной аутентификации достаточно, но нужны дополнительные поля.
+   Ключевое условие: <code>AUTH_USER_MODEL</code> задаётся <strong>до первой миграции</strong>.
+   Во всех внешних ключах использован <code>settings.AUTH_USER_MODEL</code>, поэтому
+   код не зависит от конкретной модели пользователя.</p>
+</li>
+<li>
+<p><strong>Ассоциативная сущность необходима, когда у связи есть атрибуты.</strong>
+   Бронирование связывает пользователя и тур, но хранит ещё количество
+   туристов и статус. Обычное <code>ManyToManyField</code> этого не позволяет —
+   потребовалась явная модель <code>Reservation</code>. Параметр <code>related_name</code> дал
+   удобную навигацию <code>tour.reservations</code> и <code>user.reservations</code>.</p>
+</li>
+<li>
+<p><strong>Валидаторы модели — не единственная защита.</strong> Рейтинг ограничен
+   <code>MinValueValidator(1)</code> и <code>MaxValueValidator(10)</code>, что проверено попыткой
+   отправить <code>rating=11</code>: форма возвращается с ошибкой, запись не создаётся.
+   При этом полностью полагаться на клиентскую валидацию нельзя — она
+   обходится отключением JavaScript.</p>
+</li>
+<li>
+<p><strong>Данные, приходящие от клиента, нельзя доверять.</strong> В <code>ReservationCreate</code>
+   пользователь и тур подставляются на сервере, а не берутся из формы.
+   Иначе пользователь мог бы забронировать тур от чужого имени, изменив
+   скрытое поле.</p>
+</li>
+<li>
+<p><strong>Разграничение прав нужно на двух уровнях.</strong> Скрытие пункта меню через
+   <code>{% if user.is_staff %}</code> — это удобство, а не защита: пользователь может
+   ввести URL вручную. Поэтому <code>sold_tours</code> дополнительно проверяет
+   <code>is_staff</code> на сервере и возвращает редирект.</p>
+</li>
+<li>
+<p><strong>Агрегация в ORM заменяет ручной подсчёт.</strong> Отчёт «проданные туры по
+   странам» строится одним запросом с <code>values('country').annotate(...)</code>.
+   Параметр <code>distinct=True</code> в <code>Count</code> обязателен: без него <code>JOIN</code> задваивает
+   строки и числа завышаются.</p>
+</li>
+<li>
+<p><strong>Хранение секретов в <code>.env</code></strong> избавляет от попадания пароля базы данных
+   в репозиторий. Файл <code>.env.example</code> с пустыми значениями показывает, какие
+   переменные нужны для запуска проекта.</p>
+</li>
+</ol>
+<p>Освоенные механизмы — модели и ORM-связи, миграции, представления обоих
+типов, формы, шаблоны, права доступа — составляют основу для следующей
+лабораторной работы, где на базе этих же моделей будет построен REST API.</p>
+<hr />
+<h2 id="14">14. Как запустить<a class="headerlink" href="#14" title="Permanent link">&para;</a></h2>
+<h3 id="141">14.1 Требования<a class="headerlink" href="#141" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Версия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>3.13 (минимум 3.10)</td>
+</tr>
+<tr>
+<td>Django</td>
+<td>5.2 LTS</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>17</td>
+</tr>
+<tr>
+<td>psycopg</td>
+<td>3.x</td>
+</tr>
+</tbody>
+</table>
+<h3 id="142">14.2 Подготовка базы данных<a class="headerlink" href="#142" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">lab2_user</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'ваш-пароль'</span><span class="p">;</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">lab2_tours</span><span class="w"> </span><span class="k">OWNER</span><span class="w"> </span><span class="n">lab2_user</span><span class="p">;</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">lab2_user</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">client_encoding</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'utf8'</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="143">14.3 Установка и настройка<a class="headerlink" href="#143" title="Permanent link">&para;</a></h3>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c"># из корня репозитория</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">py</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">students</span><span class="p">\</span><span class="n">K3340</span><span class="p">\</span><span class="n">laboratory_works</span><span class="p">\</span><span class="n">Subagio_Satrio</span><span class="p">\</span><span class="n">laboratory_work_2</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="nb">cd </span><span class="n">students</span><span class="p">\</span><span class="n">K3340</span><span class="p">\</span><span class="n">laboratory_works</span><span class="p">\</span><span class="n">Subagio_Satrio</span><span class="p">\</span><span class="n">laboratory_work_2</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="c"># скопировать шаблон и заполнить пароль</span>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="nb">copy </span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="n">notepad</span> <span class="p">.</span><span class="n">env</span>
+</span></code></pre></div>
+<p>Содержимое <code>.env</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="na">DJANGO_SECRET_KEY</span><span class="o">=</span><span class="s">любая-случайная-строка</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="na">DJANGO_DEBUG</span><span class="o">=</span><span class="s">True</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="na">DJANGO_ALLOWED_HOSTS</span><span class="o">=</span><span class="s">127.0.0.1,localhost</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="na">DB_NAME</span><span class="o">=</span><span class="s">lab2_tours</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="na">DB_USER</span><span class="o">=</span><span class="s">lab2_user</span>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="na">DB_PASSWORD</span><span class="o">=</span><span class="s">ваш-пароль</span>
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="na">DB_HOST</span><span class="o">=</span><span class="s">127.0.0.1</span>
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="na">DB_PORT</span><span class="o">=</span><span class="s">5432</span>
+</span></code></pre></div>
+<h3 id="144">14.4 Миграции, данные, запуск<a class="headerlink" href="#144" title="Permanent link">&para;</a></h3>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="p">..\..\..\..\..\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="p">..\..\..\..\..\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">seed_data</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">..\..\..\..\..\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span>
+</span></code></pre></div>
+<p>Сайт доступен по адресу <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>, админ-панель —
+<a href="http://127.0.0.1:8000/admin/">http://127.0.0.1:8000/admin/</a>.</p>
+<h3 id="145-url">14.5 Основные URL<a class="headerlink" href="#145-url" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Назначение</th>
+<th>Доступ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Список туров</td>
+<td>все</td>
+</tr>
+<tr>
+<td><code>/register/</code></td>
+<td>Регистрация</td>
+<td>все</td>
+</tr>
+<tr>
+<td><code>/login/</code></td>
+<td>Вход</td>
+<td>все</td>
+</tr>
+<tr>
+<td><code>/tour/&lt;id&gt;/</code></td>
+<td>Детальная страница тура</td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>/tour/&lt;id&gt;/reserve/</code></td>
+<td>Бронирование</td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>/my/reservations/</code></td>
+<td>Мои бронирования</td>
+<td>авторизованные</td>
+</tr>
+<tr>
+<td><code>/sold/</code></td>
+<td>Проданные туры по странам</td>
+<td>только сотрудник (<code>is_staff</code>)</td>
+</tr>
+<tr>
+<td><code>/admin/</code></td>
+<td>Админ-панель</td>
+<td>только сотрудник (<code>is_staff</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="146">14.6 Запуск практической части<a class="headerlink" href="#146" title="Permanent link">&para;</a></h3>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="nb">cd </span><span class="n">students</span><span class="p">\</span><span class="n">K3340</span><span class="p">\</span><span class="n">laboratory_works</span><span class="p">\</span><span class="n">Subagio_Satrio</span><span class="p">\</span><span class="n">practical_works</span><span class="p">\</span><span class="n">simple_django_web_project</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="p">..\..\..\..\..\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">..\..\..\..\..\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span> <span class="n">8001</span>
+</span></code></pre></div>
+<p>Практический проект использует SQLite и порт 8001, чтобы не конфликтовать
+с лабораторным. Страницы: <code>/</code> — владельцы (FBV), <code>/cars/</code> — автомобили (CBV).</p>
+<hr />
+<h2 id="15">15. Приложение А. Скриншоты<a class="headerlink" href="#15" title="Permanent link">&para;</a></h2>
+<p>Все скриншоты получены на запущенном сервере (<code>manage.py runserver</code>) с реальной
+базой PostgreSQL 17 после выполнения <code>migrate</code> и <code>seed_data</code>; учётные записи
+для входа перечислены в разделе 10.</p>
+<p>Номера рисунков соответствуют номерам файлов в <code>docs/images/lr2/</code>; всего в
+приложении 20 изображений — на один больше, чем номеров, потому что процесс
+удаления бронирования показан двумя кадрами (рисунок 14, а и 14, б).</p>
+<h3 id="151-">15.1 Структура проекта и админ-панель<a class="headerlink" href="#151-" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 1 — Структура проекта" src="../../images/lr2/lr2-01-structure.png" /></p>
+<p><em>Рисунок 1 — Структура проекта: <code>manage.py</code>, пакеты <code>lab2_project/</code> и <code>tours/</code>, каталоги <code>templates/</code>, <code>static/</code>, файлы <code>.env</code> и <code>.env.example</code></em></p>
+<p><img alt="Рисунок 2 — Модели в админ-панели" src="../../images/lr2/lr2-02-admin-models.png" /></p>
+<p><em>Рисунок 2 — Админ-панель: группа TOURS с четырьмя моделями — бронирования, отзывы, пользователи, туры</em></p>
+<p><img alt="Рисунок 3 — Форма тура в админке" src="../../images/lr2/lr2-03-admin-tour-form.png" /></p>
+<p><em>Рисунок 3 — Форма тура в админке, блок «Основное»: название тура, турагентство, страна, описание, период проведения и стоимость</em></p>
+<p><img alt="Рисунок 4 — Подтверждение бронирования" src="../../images/lr2/lr2-04-admin-confirm-action.png" /></p>
+<p><em>Рисунок 4 — Действие «Подтвердить выбранные бронирования»: отмечены 3 записи из 14, действие выбрано в выпадающем списке</em></p>
+<h3 id="152">15.2 Регистрация и вход<a class="headerlink" href="#152" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 5 — Форма регистрации" src="../../images/lr2/lr2-05-register.png" /></p>
+<p><em>Рисунок 5 — Форма регистрации: кроме стандартных полей имени, почты и пароля выводятся «Номер паспорта», «Домашний адрес» и «Национальность» расширенной модели <code>User</code></em></p>
+<p><img alt="Рисунок 6 — Форма входа" src="../../images/lr2/lr2-06-login.png" /></p>
+<p><em>Рисунок 6 — Форма входа: поля «Имя пользователя» и «Пароль», кнопка «Войти» и ссылка «Регистрация»</em></p>
+<h3 id="153">15.3 Каталог туров: список, пагинация, поиск<a class="headerlink" href="#153" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 7 — Список туров" src="../../images/lr2/lr2-07-tour-list.png" /></p>
+<p><em>Рисунок 7 — Список туров: 6 карточек на страницу, в каждой название, агентство, значок страны, период и стоимость; сверху панель фильтра, справа — имя вошедшего пользователя</em></p>
+<p><img alt="Рисунок 8 — Пагинация" src="../../images/lr2/lr2-08-pagination.png" /></p>
+<p><em>Рисунок 8 — Пагинация: кнопки «Назад» / «Вперёд» и номера страниц 1 и 2 (всего 8 туров при выводе по 6)</em></p>
+<p><img alt="Рисунок 9 — Фильтрация и поиск" src="../../images/lr2/lr2-09-filter-search.png" /></p>
+<p><em>Рисунок 9 — Совместная работа поиска и фильтра: запрос «Анталия» + страна «Турция» дают один результат и строку «Найдено туров: 1»</em></p>
+<h3 id="154">15.4 Карточка тура и бронирование<a class="headerlink" href="#154" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 10 — Детальная страница тура" src="../../images/lr2/lr2-10-tour-detail.png" /></p>
+<p><em>Рисунок 10 — Детальная страница: описание, период, стоимость, условия оплаты, средняя оценка 9,5 / 10 по двум отзывам и блок уже существующего бронирования</em></p>
+<p><img alt="Рисунок 11 — Форма бронирования" src="../../images/lr2/lr2-11-reservation-form.png" /></p>
+<p><em>Рисунок 11 — Форма бронирования: данные выбранного тура и поле «Количество туристов»; пользователь и тур подставляются на сервере</em></p>
+<h3 id="155">15.5 Управление своими бронированиями<a class="headerlink" href="#155" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 12 — Мои бронирования" src="../../images/lr2/lr2-12-my-reservations.png" /></p>
+<p><em>Рисунок 12 — «Мои бронирования»: тур, страна, период, количество человек, итоговая сумма, значок статуса и кнопки «Изменить» / «Удалить» у каждой записи</em></p>
+<p><img alt="Рисунок 13 — Результат редактирования" src="../../images/lr2/lr2-13-reservation-edit.png" /></p>
+<p><em>Рисунок 13 — Результат редактирования: у первой записи количество туристов увеличено до 3, итоговая сумма пересчитана автоматически — 468 000 ₽</em></p>
+<p>Удаление бронирования состоит из двух шагов: кнопка «Удалить» в списке моих
+бронирований (рисунок 14, а) и подтверждение действия в отдельном окне
+(рисунок 14, б). После подтверждения запись исчезает из списка и выводится
+сообщение об успешном удалении.</p>
+<p><img alt="Рисунок 14, а — Кнопки управления в списке" src="../../images/lr2/lr2-14-reservation-delete.png" /></p>
+<p><em>Рисунок 14, а — Список моих бронирований: у каждой записи есть кнопки «Изменить» и «Удалить»</em></p>
+<p><img alt="Рисунок 14, б — Окно подтверждения удаления" src="../../images/lr2/lr2-14-reservation-delete2.png" /></p>
+<p><em>Рисунок 14, б — Окно подтверждения: «Вы собираетесь удалить бронирование», данные тура, период, количество человек (3), сумма (468 000 ₽) и кнопки «Да, удалить» / «Отмена»</em></p>
+<h3 id="156">15.6 Отзывы, отчёт и разграничение прав<a class="headerlink" href="#156" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 15 — Форма отзыва" src="../../images/lr2/lr2-15-review-form.png" /></p>
+<p><em>Рисунок 15 — Форма отзыва: поля «Дата тура», «Текст комментария», «Тип комментария» и «Оценка» с подсказкой о допустимом диапазоне 1–10</em></p>
+<p><img alt="Рисунок 16 — Проданные туры по странам" src="../../images/lr2/lr2-16-sold-tours.png" /></p>
+<p><em>Рисунок 16 — Отчёт «Проданные туры» (доступен только сотруднику): три карточки-итога, таблица по странам с числом туров, броней и туристов и строкой «Итого» — 11 броней, 25 туристов, 1 322 500 ₽</em></p>
+<p><img alt="Рисунок 17 — Интерфейс обычного пользователя" src="../../images/lr2/lr2-17-view-as-client.png" /></p>
+<p><em>Рисунок 17 — Навигация клиента <code>budi</code>: только «Туры» и «Мои бронирования», имя без значка</em></p>
+<p><img alt="Рисунок 18 — Интерфейс сотрудника" src="../../images/lr2/lr2-18-view-as-staff.png" /></p>
+<p><em>Рисунок 18 — Навигация сотрудника <code>manager_anna</code>: добавлены «Проданные туры» и «Админ-панель», рядом с именем — значок «сотрудник»</em></p>
+<h3 id="157-postgresql">15.7 Проверка данных в PostgreSQL<a class="headerlink" href="#157-postgresql" title="Permanent link">&para;</a></h3>
+<p><img alt="Рисунок 19 — Количество записей в таблицах PostgreSQL" src="../../images/lr2/lr2-19-psql-tables.png" /></p>
+<p><em>Рисунок 19 — Запрос <code>SELECT count(*)</code> к базе <code>lab2_tours</code> через <code>psql</code>: 9 пользователей, 8 туров, 14 бронирований и 13 отзывов — данные хранятся в PostgreSQL, а не в SQLite</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.instant", "navigation.tracking", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
