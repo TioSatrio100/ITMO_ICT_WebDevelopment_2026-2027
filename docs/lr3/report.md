@@ -117,7 +117,25 @@ curl -X POST http://127.0.0.1:8000/auth/token/login/ \
 Чтение доступно без токена, изменение — только авторизованным
 (`IsAuthenticatedOrReadOnly`).
 
-### 4.1. Пример: создание заказа
+Вложенные объекты в ответах:
+
+- `GET /api/orders/{id}/` — поле `items` (связь 1:N);
+- `GET /api/services/{id}/` — поле `materials` (связь M:N);
+- `GET /api/materials/{id}/` — поле `services` (обратная M:N через
+  `related_name`).
+
+### 4.1. Аналитические endpoint-ы
+
+| Endpoint | Назначение | Параметры |
+|---|---|---|
+| `GET /api/analytics/completed-works/` | выполненные работы: дата оплаты, клиент, код услуги, исполнитель | `date_from`, `date_to` |
+| `GET /api/analytics/payment-orders/` | платёжные поручения с клиентом, услугами и статусом оплаты | `date_from`, `date_to`, `paid` |
+| `GET /api/analytics/services-by-type/` | номенклатура услуг по видам | — |
+| `GET /api/analytics/client-orders/` | заявки по каждому клиенту за период | `client`, `date_from`, `date_to` |
+| `GET /api/analytics/executor-workload/` | количество заявок и сумма работ по исполнителям | `date_from`, `date_to` |
+| `GET /api/analytics/quarterly-report/` | отчёт о стоимости выполненных работ за квартал | `year`, `quarter` |
+
+### 4.2. Пример: создание заказа
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/orders/ \
@@ -126,7 +144,7 @@ curl -X POST http://127.0.0.1:8000/api/orders/ \
   -d '{"client":1,"order_date":"2026-12-18","status":"new","note":"Листовки"}'
 ```
 
-### 4.2. Пример: добавление позиции заказа
+### 4.3. Пример: добавление позиции заказа
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/order-items/ \
@@ -135,7 +153,7 @@ curl -X POST http://127.0.0.1:8000/api/order-items/ \
   -d '{"order":1,"service":1,"executor":1,"quantity":"100.00","unit_price":"15.00"}'
 ```
 
-### 4.3. Пример: платёжное поручение
+### 4.4. Пример: платёжное поручение
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/payment-orders/ \
@@ -144,7 +162,7 @@ curl -X POST http://127.0.0.1:8000/api/payment-orders/ \
   -d '{"order":1,"number":"PP-001","issued_date":"2026-12-18","amount":"1500.00"}'
 ```
 
-### 4.4. Пример ответа заказа
+### 4.5. Пример ответа заказа
 
 ```json
 {
@@ -214,8 +232,9 @@ python manage.py test agency
 
 Проверяются регистрация, выдача токена, текущий пользователь, запрет
 записи без авторизации, создание заказа с позицией и платежом,
-уникальность платежа, положительное количество и уникальность услуги
-в заказе.
+уникальность платежа, положительное количество, уникальность услуги
+в заказе, вложенные 1:N и M:N объекты, а также все аналитические
+endpoint-ы. Всего 15 тестов.
 
 ---
 

@@ -17,8 +17,33 @@ Django + Django REST Framework + Djoser, база данных — PostgreSQL.
   - `GET /api/orders/?status=new&client=1`
   - `GET /api/services/?service_type=1&is_active=true`
   - `GET /api/executors/?is_active=true`
+- вложенные объекты: `Order.items` (1:N) и `Service.materials` (M:N),
+  а также обратная связь `Material.services` через `related_name`;
+- аналитические endpoint-ы варианта 8 (см. ниже);
 - ограничения целостности на уровне БД: уникальность услуги в заказе,
   один платёжный документ на заказ, положительное количество, даты.
+
+## Аналитические запросы
+
+| Endpoint | Назначение |
+|---|---|
+| `GET /api/analytics/completed-works/` | выполненные работы: дата оплаты, клиент, услуга, исполнитель |
+| `GET /api/analytics/payment-orders/` | платёжные поручения с услугами и статусом оплаты |
+| `GET /api/analytics/services-by-type/` | номенклатура услуг по видам |
+| `GET /api/analytics/client-orders/` | заявки клиентов за период |
+| `GET /api/analytics/executor-workload/` | количество заявок и сумма работ по исполнителям |
+| `GET /api/analytics/quarterly-report/` | отчёт о стоимости выполненных работ за квартал |
+
+Параметры: `date_from`, `date_to` (`YYYY-MM-DD`), `client`, `paid`
+(`true`/`false`), `year`, `quarter`.
+
+Примеры:
+
+```powershell
+GET /api/analytics/completed-works/?date_from=2026-01-01&date_to=2026-12-31
+GET /api/analytics/client-orders/?client=1
+GET /api/analytics/quarterly-report/?year=2026&quarter=4
+```
 
 ## Установка
 
@@ -40,6 +65,18 @@ Copy-Item .env.example .env
 python manage.py migrate
 python manage.py createsuperuser
 ```
+
+Демонстрационные данные (идемпотентно):
+
+```powershell
+python manage.py seed_data
+```
+
+| Логин | Пароль | Роль |
+|---|---|---|
+| `admin` | `admin12345` | суперпользователь |
+| `manager` | `pass12345` | менеджер |
+| `executor` | `pass12345` | исполнитель |
 
 Запуск сервера:
 

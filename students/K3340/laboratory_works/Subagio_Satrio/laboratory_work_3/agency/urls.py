@@ -1,15 +1,22 @@
 """Маршруты REST API агентства."""
 
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
+    ClientOrdersView,
     ClientViewSet,
+    CompletedWorksView,
     ExecutorViewSet,
+    ExecutorWorkloadView,
     MaterialViewSet,
     OrderItemViewSet,
     OrderViewSet,
     PaymentOrderViewSet,
+    PaymentOrdersAnalyticsView,
+    QuarterlyReportView,
     ServiceMaterialViewSet,
+    ServicesByTypeView,
     ServiceTypeViewSet,
     ServiceViewSet,
     UnitViewSet,
@@ -27,4 +34,11 @@ router.register('orders', OrderViewSet, basename='order')
 router.register('order-items', OrderItemViewSet)
 router.register('payment-orders', PaymentOrderViewSet)
 
-urlpatterns = router.urls
+urlpatterns = [
+    path('analytics/completed-works/', CompletedWorksView.as_view()),
+    path('analytics/payment-orders/', PaymentOrdersAnalyticsView.as_view()),
+    path('analytics/services-by-type/', ServicesByTypeView.as_view()),
+    path('analytics/client-orders/', ClientOrdersView.as_view()),
+    path('analytics/executor-workload/', ExecutorWorkloadView.as_view()),
+    path('analytics/quarterly-report/', QuarterlyReportView.as_view()),
+] + router.urls

@@ -62,6 +62,28 @@ class CarOwner(models.Model):
         return f'{self.last_name} {self.first_name}'
 
 
+class DriverLicense(models.Model):
+    """Водительское удостоверение владельца (практика 3.1)."""
+
+    owner = models.OneToOneField(
+        CarOwner,
+        on_delete=models.CASCADE,
+        related_name='license',
+        verbose_name='владелец',
+    )
+    number = models.CharField('номер удостоверения', max_length=20, unique=True)
+    category = models.CharField('категория', max_length=5, default='B')
+    issue_date = models.DateField('дата выдачи')
+
+    class Meta:
+        verbose_name = 'водительское удостоверение'
+        verbose_name_plural = 'водительские удостоверения'
+        ordering = ('-issue_date',)
+
+    def __str__(self):
+        return f'{self.owner} — {self.number}'
+
+
 class Car(models.Model):
     """Автомобиль (практика 2.1).
 
@@ -78,8 +100,19 @@ class Car(models.Model):
         ('ford', 'Ford'),
     )
 
+    COLOR_CHOICES = (
+        ('red', 'Красный'),
+        ('white', 'Белый'),
+        ('black', 'Чёрный'),
+        ('blue', 'Синий'),
+        ('grey', 'Серый'),
+    )
+
     brand = models.CharField('марка', max_length=10, choices=BRAND_CHOICES)
     model_name = models.CharField('модель', max_length=50)
+    color = models.CharField(
+        'цвет', max_length=10, choices=COLOR_CHOICES, default='white',
+    )
     state_number = models.CharField('госномер', max_length=12, unique=True)
     year = models.PositiveIntegerField('год выпуска')
     owners = models.ManyToManyField(

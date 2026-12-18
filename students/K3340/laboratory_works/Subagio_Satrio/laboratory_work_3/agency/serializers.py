@@ -56,7 +56,15 @@ class UnitSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
+class MaterialShortSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Material
+        fields = ('id', 'name')
+
+
 class MaterialSerializer(serializers.ModelSerializer):
+    services = serializers.StringRelatedField(many=True, read_only=True)
+
     class Meta:
         model = Material
         fields = '__all__'
@@ -69,7 +77,7 @@ class ServiceSerializer(serializers.ModelSerializer):
     unit_short_name = serializers.CharField(
         source='unit.short_name', read_only=True,
     )
-    materials = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+    materials = MaterialShortSerializer(many=True, read_only=True)
 
     class Meta:
         model = Service
