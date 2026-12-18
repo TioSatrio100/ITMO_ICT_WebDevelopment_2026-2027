@@ -452,10 +452,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#41" class="md-nav__link">
+  <a href="#41-endpoint-" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.1. Пример: создание заказа
+        4.1. Аналитические endpoint-ы
       
     </span>
   </a>
@@ -466,7 +466,7 @@
   <a href="#42" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.2. Пример: добавление позиции заказа
+        4.2. Пример: создание заказа
       
     </span>
   </a>
@@ -477,7 +477,7 @@
   <a href="#43" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.3. Пример: платёжное поручение
+        4.3. Пример: добавление позиции заказа
       
     </span>
   </a>
@@ -488,7 +488,18 @@
   <a href="#44" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4. Пример ответа заказа
+        4.4. Пример: платёжное поручение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Пример ответа заказа
       
     </span>
   </a>
@@ -640,10 +651,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#41" class="md-nav__link">
+  <a href="#41-endpoint-" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.1. Пример: создание заказа
+        4.1. Аналитические endpoint-ы
       
     </span>
   </a>
@@ -654,7 +665,7 @@
   <a href="#42" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.2. Пример: добавление позиции заказа
+        4.2. Пример: создание заказа
       
     </span>
   </a>
@@ -665,7 +676,7 @@
   <a href="#43" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.3. Пример: платёжное поручение
+        4.3. Пример: добавление позиции заказа
       
     </span>
   </a>
@@ -676,7 +687,18 @@
   <a href="#44" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.4. Пример ответа заказа
+        4.4. Пример: платёжное поручение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Пример ответа заказа
       
     </span>
   </a>
@@ -991,25 +1013,74 @@ Framework и Djoser с хранением данных в PostgreSQL: спрое
 <p>Пагинация: 10 записей на страницу (<code>?page=2</code>).
 Чтение доступно без токена, изменение — только авторизованным
 (<code>IsAuthenticatedOrReadOnly</code>).</p>
-<h3 id="41">4.1. Пример: создание заказа<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
+<p>Вложенные объекты в ответах:</p>
+<ul>
+<li><code>GET /api/orders/{id}/</code> — поле <code>items</code> (связь 1:N);</li>
+<li><code>GET /api/services/{id}/</code> — поле <code>materials</code> (связь M:N);</li>
+<li><code>GET /api/materials/{id}/</code> — поле <code>services</code> (обратная M:N через
+  <code>related_name</code>).</li>
+</ul>
+<h3 id="41-endpoint-">4.1. Аналитические endpoint-ы<a class="headerlink" href="#41-endpoint-" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Назначение</th>
+<th>Параметры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/analytics/completed-works/</code></td>
+<td>выполненные работы: дата оплаты, клиент, код услуги, исполнитель</td>
+<td><code>date_from</code>, <code>date_to</code></td>
+</tr>
+<tr>
+<td><code>GET /api/analytics/payment-orders/</code></td>
+<td>платёжные поручения с клиентом, услугами и статусом оплаты</td>
+<td><code>date_from</code>, <code>date_to</code>, <code>paid</code></td>
+</tr>
+<tr>
+<td><code>GET /api/analytics/services-by-type/</code></td>
+<td>номенклатура услуг по видам</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>GET /api/analytics/client-orders/</code></td>
+<td>заявки по каждому клиенту за период</td>
+<td><code>client</code>, <code>date_from</code>, <code>date_to</code></td>
+</tr>
+<tr>
+<td><code>GET /api/analytics/executor-workload/</code></td>
+<td>количество заявок и сумма работ по исполнителям</td>
+<td><code>date_from</code>, <code>date_to</code></td>
+</tr>
+<tr>
+<td><code>GET /api/analytics/quarterly-report/</code></td>
+<td>отчёт о стоимости выполненных работ за квартал</td>
+<td><code>year</code>, <code>quarter</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2. Пример: создание заказа<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/api/orders/<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Token &lt;auth_token&gt;"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"client":1,"order_date":"2026-12-18","status":"new","note":"Листовки"}'</span>
 </span></code></pre></div>
-<h3 id="42">4.2. Пример: добавление позиции заказа<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<h3 id="43">4.3. Пример: добавление позиции заказа<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/api/order-items/<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Token &lt;auth_token&gt;"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"order":1,"service":1,"executor":1,"quantity":"100.00","unit_price":"15.00"}'</span>
 </span></code></pre></div>
-<h3 id="43">4.3. Пример: платёжное поручение<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
+<h3 id="44">4.4. Пример: платёжное поручение<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/api/payment-orders/<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Token &lt;auth_token&gt;"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"order":1,"number":"PP-001","issued_date":"2026-12-18","amount":"1500.00"}'</span>
 </span></code></pre></div>
-<h3 id="44">4.4. Пример ответа заказа<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
+<h3 id="45">4.5. Пример ответа заказа<a class="headerlink" href="#45" title="Permanent link">&para;</a></h3>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">"client"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
@@ -1065,8 +1136,9 @@ Framework и Djoser с хранением данных в PostgreSQL: спрое
 </span></code></pre></div>
 <p>Проверяются регистрация, выдача токена, текущий пользователь, запрет
 записи без авторизации, создание заказа с позицией и платежом,
-уникальность платежа, положительное количество и уникальность услуги
-в заказе.</p>
+уникальность платежа, положительное количество, уникальность услуги
+в заказе, вложенные 1:N и M:N объекты, а также все аналитические
+endpoint-ы. Всего 15 тестов.</p>
 <hr />
 <h2 id="7">7. Вывод<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p>Реализован REST API рекламного агентства: модель данных по ERD,
