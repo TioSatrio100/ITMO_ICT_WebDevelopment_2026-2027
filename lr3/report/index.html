@@ -18,7 +18,7 @@
         <link rel="prev" href="../../lr2/report/">
       
       
-        <link rel="next" href="../../references/">
+        <link rel="next" href="../../lr4/report/">
       
       
         
@@ -559,6 +559,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../lr4/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР4. Vue.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../references/" class="md-nav__link">
         
   
@@ -1011,8 +1038,10 @@ Framework и Djoser с хранением данных в PostgreSQL: спрое
 </tbody>
 </table>
 <p>Пагинация: 10 записей на страницу (<code>?page=2</code>).
-Чтение доступно без токена, изменение — только авторизованным
-(<code>IsAuthenticatedOrReadOnly</code>).</p>
+Чтение доступно без токена. Изменение — только пользователям с ролью
+<code>admin</code> или <code>manager</code> (<code>IsAuthenticatedOrReadOnly</code> +
+<code>IsManagerOrAdminOrReadOnly</code>). Регистрация создаёт пользователя с ролью
+<code>client</code>.</p>
 <p>Вложенные объекты в ответах:</p>
 <ul>
 <li><code>GET /api/orders/{id}/</code> — поле <code>items</code> (связь 1:N);</li>
