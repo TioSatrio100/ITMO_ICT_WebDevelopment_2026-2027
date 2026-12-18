@@ -23,7 +23,7 @@
 |---|------|-----|-------|
 | ЛР1 | Работа с сокетами (UDP, TCP, HTTP, чат, GET/POST) | `laboratory_work_1/` | [Открыть отчёт](lr1/report.md) |
 | ЛР2 | Простой сайт на Django (вариант 4 — туры) | `laboratory_work_2/` | [Открыть отчёт](lr2/report.md) |
-| ЛР3 | Django REST Framework + документирование API | — | в разработке |
+| ЛР3 | Django REST Framework + документирование API (вариант 8 — рекламное агентство) | `laboratory_work_3/` | [Открыть отчёт](lr3/report.md) |
 | ЛР4 | Клиентская часть на Vue.js | — | в разработке |
 
 ---
