@@ -84,6 +84,13 @@ python manage.py seed_data
 python manage.py runserver
 ```
 
+## CORS для ЛР4
+
+Клиентская часть на Vite работает на другом origin, поэтому в настройках
+подключён `django-cors-headers` и разрешены адреса `http://localhost:5173`
+и `http://127.0.0.1:5173`. Если Vite выбрал другой порт, добавьте его в
+`CORS_ALLOWED_ORIGINS` в `lab3_project/settings.py` и перезапустите сервер.
+
 ## Аутентификация
 
 | Метод | Endpoint | Назначение |
@@ -99,8 +106,10 @@ python manage.py runserver
 Authorization: Token <auth_token>
 ```
 
-Чтение API доступно без авторизации, изменение — только с токеном
-(`IsAuthenticatedOrReadOnly`).
+Чтение API доступно без авторизации. Изменять данные могут только
+пользователи с ролью `admin` или `manager`
+(`IsAuthenticatedOrReadOnly` + `IsManagerOrAdminOrReadOnly`).
+Самостоятельная регистрация создаёт пользователя с ролью `client`.
 
 ## Тесты
 

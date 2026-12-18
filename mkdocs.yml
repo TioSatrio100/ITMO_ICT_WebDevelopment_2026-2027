@@ -37,6 +37,7 @@ nav:
   - ЛР1. Сокеты: lr1/report.md
   - ЛР2. Django: lr2/report.md
   - ЛР3. REST API: lr3/report.md
+  - ЛР4. Vue.js: lr4/report.md
   - Источники: references.md
 
 markdown_extensions:
